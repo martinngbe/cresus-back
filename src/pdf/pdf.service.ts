@@ -1,117 +1,85 @@
-import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
-import { firstValueFrom } from 'rxjs';
-import * as fs from 'fs';
-import * as path from 'path';
-import * as Handlebars from 'handlebars';
-import { Acteur } from '../acteurs/entities/acteur.entity';
+// src/pdf/pdf.service.ts
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import * as puppeteer from 'puppeteer';
+import { HandlebarsLoader } from './handlebars-loader';
 
 @Injectable()
-export class PdfService {
+export class PdfService implements OnModuleInit {
   private readonly logger = new Logger(PdfService.name);
-  private readonly pdfServiceUrl = process.env.PDF_SERVICE_URL || 'http://reassurance-pdf:8000';
-  
-  // Cache du CSS pour éviter de lire le fichier à chaque appel
-  private cssContent: string | null = null;
 
-  constructor(private readonly httpService: HttpService) {}
+  // ✅ Le "!" indique à TypeScript que l'initialisation se fait dans onModuleInit
+  private baseCss!: string;
+  private quittanceCss!: string;
 
-  /**
-   * Appel HTTP au microservice WeasyPrint
-   */
-  async generatePdf(html: string, filename: string): Promise<Buffer> {
-    console.log(' __ PdfService.generatePdf __')
-    console.log(' pdfServiceUrl:',this.pdfServiceUrl)
+  constructor(private readonly handlebarsLoader: HandlebarsLoader) {}
+
+  onModuleInit() {
+    this.logger.log('📄 Chargement des styles CSS...');
     
+    // Récupération des CSS via le loader
+    this.baseCss = this.handlebarsLoader.getBaseCss();
+    this.quittanceCss = this.handlebarsLoader.getSpecificCss('quittance');
+    
+    this.logger.log('✅ Styles CSS chargés avec succès');
+  }
+
+  /**
+   * Méthode générique de rendu (recommandée pour le futur)
+   */
+  renderHtml(templateName: string, context: any): string {
+    const template = this.handlebarsLoader.compile(`pages/${templateName}`);
+    return template({
+      ...context,
+      css: this.baseCss,
+      specificCss: this.quittanceCss,
+    });
+  }
+
+  /**
+   * Génère le PDF à partir du HTML
+   */
+  async generatePdf(html: string, filename?: string): Promise<Buffer> {
+    this.logger.log(`🖨️ Génération du PDF : ${filename || 'document'}`);
+    
+    const browser = await puppeteer.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    });
+
     try {
-      const response = await firstValueFrom(
-        this.httpService.post(
-          `${this.pdfServiceUrl}/generate`,
-          { html, filename },
-          { responseType: 'arraybuffer' },
-        ),
-      );
-      return Buffer.from(response.data);
-    } catch (error:any) {
-      this.logger.error(`Erreur lors de l'appel au service PDF: ${error.message}`);
-      throw new InternalServerErrorException('Impossible de générer le document PDF');
+      const page = await browser.newPage();
+      // ✅ Correction de l'erreur "networkidle0" vue précédemment
+      await page.setContent(html, { waitUntil: 'load' }); 
+      
+      const pdfBuffer = await page.pdf({
+        format: 'A4',
+        printBackground: true,
+        margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' },
+      });
+
+      return Buffer.from(pdfBuffer);
+    } finally {
+      await browser.close();
     }
   }
 
-  /**
-   * Prépare et génère le HTML d'un acteur
-   */
-  buildActeurHtml(acteur: Acteur): string {
-    const roles : string[] = [];
-    if (acteur.isCourtier) roles.push('Courtier');
-    if (acteur.isCompagnieAssurance) roles.push("Compagnie d'Assurance");
-    if (acteur.isReassureur) roles.push('Réassureur');
-    if (acteur.isNous) roles.push('Interne');
+  /* ============================================================
+     MÉTHODES SPÉCIFIQUES (Pour compatibilité avec votre Controller actuel)
+     ============================================================ */
 
-    return this.renderTemplate('templates/acteurs' ,'acteur-single', {
-      acteur,
-      roles,
-      dateGeneration: new Date().toLocaleDateString('fr-FR'),
-    });
+  buildQuittanceSingleHtml(context: any): string {
+    return this.renderHtml('quittance/single', context);
   }
 
-  /**
-   * Prépare et génère le HTML de la liste des acteurs
-   */
-  buildActeursListHtml(acteurs: Acteur[]): string {
-    // On pré-calcule la chaîne des rôles pour chaque acteur pour simplifier le template
-    const acteursFormates = acteurs.map((a, index) => {
-      const roles : string[] =  [];
-      if (a.isCourtier) roles.push('Courtier');
-      if (a.isCompagnieAssurance) roles.push('Assurance');
-      if (a.isReassureur) roles.push('Réassureur');
-      if (a.isNous) roles.push('Nous');
-      
-      return {
-        ...a,
-        numeroLigne: index + 1, // Ajoute une propriété 1, 2, 3...
-        rolesString: roles.join(', ') || '-',
-      };
-    });
-
-    return this.renderTemplate('templates/acteurs' ,'acteur-list', {
-      acteurs: acteursFormates,
-      dateGeneration: new Date().toLocaleDateString('fr-FR'),
-    });
+  buildQuittanceSingleTrancheHtml(context: any): string {
+    return this.renderHtml('quittance/tranche', context);
   }
-  /**
-   * Prépare et génère le HTML d'une quittance'
-   */
-  buildQuittanceSingleHtml(quittanceContext: any): string {    
-     console.log(' ____ PdfService.buildQuittanceSingleHtml  ____') 
-     console.log('quittanceContext:',quittanceContext)
-    return this.renderTemplate('templates/quittances' ,'quittance-single', {
-       ...quittanceContext,
-      dateGeneration: new Date().toLocaleDateString('fr-FR'),
-    });
-  }
-  
-  /**
-   * Méthode utilitaire pour lire et compiler un template Handlebars
-   */
-  private renderTemplate(templateDirectory: string,templateName: string, context: any): string {
-    try {
-      // 1. Charger le CSS (avec cache)
-      if (!this.cssContent) {
-        const cssPath = path.join(__dirname, 'templates', 'style.css');
-        this.cssContent = fs.readFileSync(cssPath, 'utf-8');
-      }
 
-      // 2. Charger le template HBS
-      const templatePath = path.join(__dirname, templateDirectory, `${templateName}.hbs`);
-      const templateSource = fs.readFileSync(templatePath, 'utf-8');
-      
-      // 3. Compiler et injecter les données
-      const template = Handlebars.compile(templateSource);
-      return template({ ...context, css: this.cssContent });
-    } catch (error:any) {
-      this.logger.error(`Erreur de lecture du template ${templateName}: ${error.message}`);
-      throw new InternalServerErrorException(`Erreur de génération du template ${templateName}`);
-    }
+  buildQuittanceSinglePlacementHtml(context: any): string {
+    return this.renderHtml('quittance/placement', context);
+  }
+
+  buildQuittanceSingleEcheancePmdHtml(context: any): string {
+    return this.renderHtml('quittance/echeance-pmd', context);
   }
 }

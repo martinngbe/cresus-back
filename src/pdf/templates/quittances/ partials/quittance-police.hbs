@@ -1,0 +1,38 @@
+<section class="section">
+  <h2 class="section-title">Police N°{{quittance.police.numero}}</h2>
+  <div class="quittance-badges">
+    {{#if quittance.police.isCession}}
+      <span class="badge-status badge-active">CESSION</span>
+    {{else}}
+      <span class="badge-status badge-active">ACCEPTATION</span>
+    {{/if}}
+    {{#if isFacultative}}
+      <span class="badge-status badge-active majuscules">Facultative</span>
+    {{else}}
+      <span class="badge-status badge-active majuscules">Traité</span>
+    {{/if}}
+    {{#if quittance.police.isIard}}
+      <span class="badge-status badge-active">IARD</span>
+    {{else}}
+      <span class="badge-status badge-active">VIE</span>
+    {{/if}}
+  </div>
+  <table class="info-grid police-table">
+    <tr>
+      <td class="police-label">Nature offre</td>
+      <td class="police-value">{{quittance.police.natureOffre.libelle}}</td>
+    </tr>
+    <tr>
+      <td class="police-label">Sous Branche</td>
+      <td class="police-value">{{quittance.police.sousBranche.libelle}}</td>
+    </tr>
+    <tr>
+      <td class="police-label">Cédante</td>
+      <td class="police-value">{{quittance.police.acteurCedante.raisonSociale}}</td>
+    </tr>
+    <tr>
+      <td class="police-label">Courtier</td>
+      <td class="police-value">{{quittance.police.acteurCourtier.raisonSociale}}</td>
+    </tr>
+  </table>
+</section>

@@ -1,0 +1,23 @@
+<section class="section">
+  <h2 class="section-title">Émission</h2>
+  <table class="info-grid">
+    <tr>
+      <th>Date d'émission</th><td>{{quittance.dateEmissionFormatee}}</td>
+      <th>Date d'effet</th>
+      <td>{{#if quittance.dateEffet}}{{quittance.dateEffetFormatee}}{{else}}<span class="empty">—</span>{{/if}}</td>
+    </tr>
+    <tr>
+      <th>Date d'échéance</th>
+      <td>{{#if quittance.dateEcheance}}{{quittance.dateEcheanceFormatee}}{{else}}<span class="empty">—</span>{{/if}}</td>
+      <th>Avis d'échéance</th><td class="amount">{{quittance.avisEcheance}} jours</td>
+    </tr>
+    <tr>
+      <th>Nbre Échéance PMD</th><td class="amount">{{quittance.nombreEcheancePmd}}</td>
+      <th>Nbre Tranche</th><td class="amount">{{quittance.nombreTranche}}</td>
+    </tr>
+    <tr>
+      <th>Avis sinistre</th><td class="amount">{{quittance.avisSinistre}}</td>
+      <th>Sinistre au comptant</th><td class="amount">{{quittance.sinistreAuComptant}}</td>
+    </tr>
+  </table>
+</section>

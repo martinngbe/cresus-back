@@ -1,8 +1,8 @@
 services:
-  reassurance-back:
+  cresus-back:
     # build: .
-    image: reassurance-back:0.0.1
-    container_name: reassurance-back
+    image: cresus-back:0.0.1
+    container_name: cresus-back
     restart: unless-stopped
     ports:
       - "3000:3000"

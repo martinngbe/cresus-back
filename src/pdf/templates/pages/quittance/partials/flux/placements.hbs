@@ -1,0 +1,35 @@
+{{#if quittance.quittancePlacements.length}}
+  <p class="tranche-subtitle">Vue à plat — {{quittance.quittancePlacements.length}} placement(s)</p>
+  <table class="data-table placements-table">
+    <thead>
+      <tr>
+        <th>Rétrocessionnaire</th><th>N° RAT</th><th>Nature</th><th>Taux Cession</th>
+        <th>Estimation Prime</th><th>Prime Cédée</th><th>Commission</th><th>Prime Nette</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each quittance.quittancePlacements}}
+        <tr>
+          <td class="strong">{{#if this.acteur}}{{this.acteur.sigle}}{{else}}—{{/if}}</td>
+          <td>{{this.numero}}</td>
+          <td>{{#if this.naturePlacement}}{{this.naturePlacement.libelle}}{{else}}—{{/if}}</td>
+          <td class="amount">{{this.tauxCession}} %</td>
+          <td class="amount">{{this.estimationPrime}}</td>
+          <td class="amount">{{this.primeCedee}}</td>
+          <td class="amount">{{this.commissionFixe}}</td>
+          <td class="amount">{{this.primeNette}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+    <tfoot>
+      <tr class="table-total">
+        <td colspan="5" style="text-align:right;">TOTAL</td>
+        <td class="amount">{{totalPrimeCedee}}</td>
+        <td class="amount">—</td>
+        <td class="amount">{{totalPrimeNette}}</td>
+      </tr>
+    </tfoot>
+  </table>
+{{else}}
+  <p class="empty">Aucun placement enregistré.</p>
+{{/if}}

@@ -1,0 +1,67 @@
+{{#if quittance.quittanceTranches.length}}
+  <h2 class="section-title">Répartition par tranche</h2>
+  {{#each quittance.quittanceTranches}}
+    <div class="tranche-bloc">
+      <div class="tranche-bloc-header">
+        <h3 class="tranche-bloc-title">Tranche N° {{this.numeroTranche}}</h3>
+        <div class="tranche-bloc-meta">
+          Priorité : <strong>{{this.priorite}}</strong> &nbsp;|&nbsp;
+          Portée : <strong>{{this.portee}}</strong> &nbsp;|&nbsp;
+          Est. prime : <strong>{{this.estimationPrime}}</strong> &nbsp;|&nbsp;
+          Taux prime : <strong>{{this.tauxPrime}} %</strong> &nbsp;|&nbsp;
+          Prime tranche : <strong>{{this.primeTranche}}</strong>
+        </div>
+      </div>
+
+      <p class="tranche-subtitle">Placements (sécurité) — {{this.quittancePlacements.length}} ligne(s)</p>
+
+      {{#if this.quittancePlacements.length}}
+        <table class="data-table placements-table">
+          <thead>
+            <tr>
+              <th>Rétrocessionnaire</th><th>N° RAT</th><th>Nature</th><th>Taux Cession</th>
+              <th>Estimation Prime</th><th>Prime Cédée</th><th>Commission</th><th>Prime Nette</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each this.quittancePlacements}}
+              <tr>
+                <td class="strong">{{#if this.acteur}}{{this.acteur.sigle}}{{else}}—{{/if}}</td>
+                <td>{{this.numero}}</td>
+                <td>{{#if this.naturePlacement}}{{this.naturePlacement.libelle}}{{else}}—{{/if}}</td>
+                <td class="amount">{{this.tauxCession}} %</td>
+                <td class="amount">{{this.estimationPrime}}</td>
+                <td class="amount">{{this.primeCedee}}</td>
+                <td class="amount">{{this.commissionFixe}}</td>
+                <td class="amount">{{this.primeNette}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+          <tfoot>
+            <tr class="table-total">
+              <td colspan="5" style="text-align:right;">Sous-total tranche N° {{this.numeroTranche}}</td>
+              <td class="amount">{{this.totalPrimeCedee}}</td>
+              <td class="amount">—</td>
+              <td class="amount">{{this.totalPrimeNette}}</td>
+            </tr>
+          </tfoot>
+        </table>
+      {{else}}
+        <p class="empty">Aucun placement enregistré pour cette tranche.</p>
+      {{/if}}
+    </div>
+  {{/each}}
+
+  <table class="data-table" style="margin-top:20px;">
+    <tfoot>
+      <tr class="table-total">
+        <td style="text-align:right; font-weight:bold;">TOTAL GÉNÉRAL — {{quittance.quittanceTranches.length}} tranche(s)</td>
+        <td class="amount">{{totalPrimeTranche}}</td>
+        <td class="amount">{{totalPrimeCedee}}</td>
+        <td class="amount">{{totalPrimeNette}}</td>
+      </tr>
+    </tfoot>
+  </table>
+{{else}}
+  <p class="empty">Aucune tranche enregistrée pour cette quittance.</p>
+{{/if}}

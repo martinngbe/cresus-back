@@ -1,21 +1,24 @@
 import {
-  Controller, Get,  Param,  ParseIntPipe,  Patch,
+  Controller, Get,  Param,  ParseIntPipe,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 
 import { CrudController } from 'src/common/crud/crud.controller';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions } from 'typeorm';
 import { QuittanceTranche } from '../entities/quittance-tranche.entity';
 import { CreateQuittanceTrancheDto } from '../dto/create-quittance-tranche.dto';
 import { QuittanceTrancheService } from '../services/quittance-tranche.service';
 import { UpdateQuittanceTrancheDto } from '../dto/update-quittance-tranche.dto';
-import { OPERATION_SUCCES, success } from 'src/common/helper/response.helper';
+import { PdfService } from 'src/pdf/pdf.service';
 
 @ApiTags('Métier Affaires - QuittanceTranches')
 @Controller('quittance-tranche')
 export class QuittanceTrancheController extends CrudController<QuittanceTranche, 
 CreateQuittanceTrancheDto, UpdateQuittanceTrancheDto> {
-  constructor(private readonly quittanceTrancheService: QuittanceTrancheService) 
+  constructor(
+    private readonly quittanceTrancheService: QuittanceTrancheService,
+    private readonly pdfService: PdfService, // 🌟 Injection
+  ) 
   {  super(quittanceTrancheService);}
 
  
@@ -59,5 +62,9 @@ CreateQuittanceTrancheDto, UpdateQuittanceTrancheDto> {
     {
       return this.quittanceTrancheService.getCumulPrimeTrancheByQuittanceId(quittanceId);
     }
+
+
+
+   
 
 }

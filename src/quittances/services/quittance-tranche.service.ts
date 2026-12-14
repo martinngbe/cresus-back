@@ -10,6 +10,7 @@ import { QuittanceTranche } from '../entities/quittance-tranche.entity';
 import { CreateQuittanceTrancheDto } from '../dto/create-quittance-tranche.dto';
 import { UpdateQuittanceTrancheDto } from '../dto/update-quittance-tranche.dto';
 import Decimal from 'decimal.js';
+import { formatDate, formatDecimal } from 'src/common/utilitaire';
 
 @Injectable()
 export class QuittanceTrancheService extends CrudService<QuittanceTranche> {
@@ -99,7 +100,6 @@ async create(dto: CreateQuittanceTrancheDto): Promise<QuittanceTranche> {
     // Le résultat brut de SUM() (string ou number) est converti en Decimal
     return new Decimal(result?.cumul ?? 0);
   }
-
 
 
 }

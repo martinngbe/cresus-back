@@ -12,12 +12,14 @@ import { UpdateQuittanceDto } from '../dto/update-quittance.dto';
 import {  FindManyOptions, Like, Raw } from 'typeorm';
 import { Response } from 'express';
 import { PdfService } from 'src/pdf/pdf.service';
+import { QuittancePdfContextService } from '../services/quittance-pdf-context.service';
 
 @ApiTags('Métier Affaires - Quittances')
 @Controller('quittance')
 export class QuittanceController extends CrudController<Quittance, CreateQuittanceDto, UpdateQuittanceDto> {
   constructor(
     private readonly quittanceService: QuittanceService,
+     private readonly quittancePdfContextService: QuittancePdfContextService,
     private readonly pdfService: PdfService, // 🌟 Injection
   ) {
     super(quittanceService);
@@ -154,27 +156,31 @@ export class QuittanceController extends CrudController<Quittance, CreateQuittan
   simuler(@Body() dto: Partial<Quittance>): Partial<Quittance> {
     return this.quittanceService.simuler(dto);
   }
+@Get(':id/print')
+async printSingle(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
+  await this.sendPdf('quittance/single', id, res);
+}
+@Get(':id/print-tranche')
+async printTranche(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
+  await this.sendPdf('quittance/tranche', id, res);
+}
+@Get(':id/print-placement')
+async printPlacement(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
+  await this.sendPdf('quittance/placement', id, res);
+}
+@Get(':id/print-echeance-pmd')
+async printEcheance(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
+  await this.sendPdf('quittance/echeance-pmd', id, res);
+}
 
-
-  @Get(':id/print')
-  async printQuittanceSingle(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
-    console.log(' ____ QuittanceController.printQuittanceSingle ____') 
-    const quittanceContext = await this.quittanceService.printQuittanceSingle(id);
-    
-    const html = this.pdfService.buildQuittanceSingleHtml(quittanceContext);
-    console.log('>>>>>> html:',html) 
-    const filename = `Quittance-${quittanceContext.numero}.pdf`;
-    const pdfBuffer = await this.pdfService.generatePdf(html, filename);
-
-    // ✅ DEBUG : taille + signature du PDF
-    console.log('pdfBuffer.length:', pdfBuffer.length);
-    console.log('pdfBuffer signature:', pdfBuffer.subarray(0, 5).toString()); // doit être "%PDF-"
-      
-  res.set({
-      'Content-Type': 'application/pdf',
-      'Content-Disposition': `inline; filename="${filename}"`, // inline pour affichage direct
-      'Content-Length': pdfBuffer.length.toString(),
-    });
-    res.end(pdfBuffer);
-  }
+private async sendPdf(pagePath: string, id: number, res: Response) {
+  const ctx = await this.quittanceService.printQuittanceSingle(id);
+  const html = this.pdfService.renderHtml(pagePath, ctx);
+  const pdf = await this.pdfService.generatePdf(html);
+  const filename = `Quittance-${ctx.quittance.numero}.pdf`; // ✅ .numero est dans ctx.quittance
+  res.set({ 'Content-Type': 'application/pdf',
+    'Content-Disposition': `inline; filename="${filename}"`,
+    'Content-Length': pdf.length.toString() });
+  res.end(pdf);
+}
 }

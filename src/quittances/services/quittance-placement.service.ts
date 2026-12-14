@@ -19,6 +19,7 @@ import { fail } from 'node:assert';
 import { CessionLegale } from 'src/referentiel/entities/cession-legale.entity';
 import { NaturePlacement } from 'src/referentiel/entities/nature-placement.entity';
 import { QuittanceTranche } from '../entities/quittance-tranche.entity';
+import { formatDate, formatDecimal } from 'src/common/utilitaire';
 
 @Injectable()
 export class QuittancePlacementService extends CrudService<QuittancePlacement> {
@@ -437,5 +438,211 @@ simuler(dto: Partial<QuittancePlacement>): Partial<QuittancePlacement> {
     console.log(' _____________________________________ ')
     return  this.create(quittancePlacement)
   }
+
+ // Dans votre QuittanceService
+  async printQuittanceSingle(quittanceId: number): Promise<any> {
+    console.log('____ QuittanceService.printQuittanceSingle ____', { quittanceId });
+
+    // 1. Chargement avec relations imbriquées (tranches → placements)
+    const quittance = await this.quittanceRepository.findOne({
+      where: { id: quittanceId },
+      relations: [
+        'police',
+        'police.natureOffre',
+        'police.sousBranche',
+        'police.acteurCedante',
+        'police.acteurCourtier',
+        'devise',
+        'mouvement',
+        'echeancesPmd',
+        'echeancesPmd.devise',
+        'quittanceTranches',
+        'quittanceTranches.quittancePlacements',
+        'quittanceTranches.quittancePlacements.naturePlacement',
+        'quittanceTranches.quittancePlacements.acteur',
+        'quittancePlacements',
+        'quittancePlacements.naturePlacement',
+        'quittancePlacements.acteur',
+      ],
+    });
+
+    if (!quittance) {
+      throw new NotFoundException(`Quittance ${quittanceId} introuvable`);
+    }
+
+    // 2. Flags issus de la nature d'offre
+    const natureOffre = quittance.police.natureOffre;
+    const isProportionnelle = natureOffre?.isProportionnelle;
+    const isQuotePart      = natureOffre?.isQuotePart;
+    const isEdp            = natureOffre?.isEdp;
+    const isFacultative    = natureOffre?.isFacultative;
+    const isFacObligatoire = natureOffre?.isFacObligatoire;
+    const isXs             = natureOffre?.isXs;
+
+    // 3. Totaux globaux (quittance à plat)
+    const totalEstimationPrime = (quittance.quittancePlacements ?? [])
+      .reduce((sum, p) => sum.plus(p.estimationPrime ?? 0), new Decimal(0));
+
+    const totalPrimeTranche = (quittance.quittanceTranches ?? [])
+      .reduce((sum, t) => sum.plus(t.primeTranche ?? 0), new Decimal(0));
+
+    const totalPrimeCedee = (quittance.quittancePlacements ?? [])
+      .reduce((sum, p) => sum.plus(p.primeCedee ?? 0), new Decimal(0));
+
+    const totalPrimeNette = (quittance.quittancePlacements ?? [])
+      .reduce((sum, p) => sum.plus(p.primeNette ?? 0), new Decimal(0));
+    const totalPrimeEcheancePmd = (quittance.echeancesPmd ?? [])
+      .reduce((sum, p) => sum.plus(p.prime ?? 0), new Decimal(0));
+
+    // 4. Construction du contexte pour Handlebars
+    const context = {
+      quittance: {
+        ...quittance,
+
+        /////////////////////////////
+        ////// CAPITAUX
+        /////////////////////////////
+        capitaux: formatDecimal(quittance.capitaux),
+        lci: formatDecimal(quittance.lci),
+        smp: formatDecimal(quittance.smp),
+        limite: formatDecimal(quittance.limite),
+        sinistreAuComptant: formatDecimal(quittance.sinistreAuComptant),
+        retention: formatDecimal(quittance.retention),
+        conservation: formatDecimal(quittance.conservation),
+        capacite: formatDecimal(quittance.capacite),
+        portee: formatDecimal(quittance.portee),
+        priorite: formatDecimal(quittance.priorite),
+
+        /////////////////////////////
+        ////// PRIMES
+        /////////////////////////////
+        estimationPrime: formatDecimal(quittance.estimationPrime),
+        primeBrute: formatDecimal(quittance.primeBrute),
+        primeNette: formatDecimal(quittance.primeNette),
+        primeCedee: formatDecimal(quittance.primeCedee),
+        primeAcceptee: formatDecimal(quittance.primeAcceptee),
+
+        /////////////////////////////
+        ////// TAUX & TAXES
+        /////////////////////////////
+        coursDevise: formatDecimal(quittance.coursDevise),
+        tauxCedante: formatDecimal(quittance.tauxCedante),
+        tauxAccepte: formatDecimal(quittance.tauxAccepte),
+        commissionFixe: formatDecimal(quittance.commissionFixe),
+        tauxCommission: formatDecimal(quittance.tauxCommission),
+        taxeSurCommission: formatDecimal(quittance.taxeSurCommission),
+        taxeSurPrime: formatDecimal(quittance.taxeSurPrime),
+        avisSinistre: formatDecimal(quittance.avisSinistre),
+        aliment: formatDecimal(quittance.aliment),
+
+        /////////////////////////////
+        ////// DATES
+        /////////////////////////////
+        dateEmissionFormatee: formatDate(quittance.dateEmission),
+        dateEffetFormatee: formatDate(quittance.dateEffet),
+        dateEcheanceFormatee: formatDate(quittance.dateEcheance),
+
+        /////////////////////////////
+        ////// TRANCHES (+ leurs placements et sous-totaux)
+        /////////////////////////////
+        quittanceTranches: (quittance.quittanceTranches ?? []).map((t) => {
+          const placements = t.quittancePlacements ?? [];
+
+          const trancheTotalPrimeCedee = placements.reduce(
+            (sum, p) => sum.plus(p.primeCedee ?? 0),
+            new Decimal(0),
+          );
+          const trancheTotalPrimeNette = placements.reduce(
+            (sum, p) => sum.plus(p.primeNette ?? 0),
+            new Decimal(0),
+          );
+          const trancheTotalEstimationPrime = placements.reduce(
+            (sum, p) => sum.plus(p.estimationPrime ?? 0),
+            new Decimal(0),
+          );
+
+          return {
+            ...t,
+            priorite: formatDecimal(t.priorite),
+            portee: formatDecimal(t.portee),
+            estimationPrime: formatDecimal(t.estimationPrime),
+            tauxPrime: formatDecimal(t.tauxPrime),
+            primeTranche: formatDecimal(t.primeTranche),
+            tauxCommission: formatDecimal(t.tauxCommission),
+            taxeSurCommission: formatDecimal(t.taxeSurCommission),
+
+            // Sous-totaux de la tranche
+            totalEstimationPrime: formatDecimal(trancheTotalEstimationPrime),
+            totalPrimeCedee: formatDecimal(trancheTotalPrimeCedee),
+            totalPrimeNette: formatDecimal(trancheTotalPrimeNette),
+
+            // Placements formatés rattachés à la tranche
+            quittancePlacements: placements.map((p) => ({
+              ...p,
+              estimationPrime: formatDecimal(p.estimationPrime),
+              primeBrute: formatDecimal(p.primeBrute),
+              primeCedee: formatDecimal(p.primeCedee),
+              primeNette: formatDecimal(p.primeNette),
+              commissionFixe: formatDecimal(p.commissionFixe),
+              tauxCession: formatDecimal(p.tauxCession),
+              tauxCommission: formatDecimal(p.tauxCommission),
+              taxeSurPrime: formatDecimal(p.taxeSurPrime),
+              taxeSurCommission: formatDecimal(p.taxeSurCommission),
+            })),
+          };
+        }),
+
+        /////////////////////////////
+        ////// PLACEMENTS (vue à plat, optionnelle — utile pour totaux)
+        /////////////////////////////
+        quittancePlacements: (quittance.quittancePlacements ?? []).map((p) => ({
+          ...p,
+          estimationPrime: formatDecimal(p.estimationPrime),
+          primeBrute: formatDecimal(p.primeBrute),
+          primeCedee: formatDecimal(p.primeCedee),
+          primeNette: formatDecimal(p.primeNette),
+          commissionFixe: formatDecimal(p.commissionFixe),
+          tauxCession: formatDecimal(p.tauxCession),
+          tauxCommission: formatDecimal(p.tauxCommission),
+          taxeSurPrime: formatDecimal(p.taxeSurPrime),
+          taxeSurCommission: formatDecimal(p.taxeSurCommission),
+        })),
+
+        /////////////////////////////
+        ////// EHEANCE PMD
+        /////////////////////////////
+        echeancesPmd: (quittance.echeancesPmd ?? []).map((p) => ({
+          ...p,
+          dateEcheance: formatDate(p.dateEcheance),         
+          prime: formatDecimal(p.prime),         
+        })),
+
+      },
+
+      // Flags nature d'offre
+      isProportionnelle,
+      isQuotePart,
+      isEdp,
+      isFacultative,
+      isFacObligatoire,
+      isXs,
+
+      // Totaux globaux
+      totalEstimationPrime: formatDecimal(totalEstimationPrime),
+      totalPrimeTranche: formatDecimal(totalPrimeTranche),
+      totalPrimeCedee: formatDecimal(totalPrimeCedee),
+      totalPrimeNette: formatDecimal(totalPrimeNette),
+      totalPrimeEcheancePmd: formatDecimal(totalPrimeEcheancePmd),
+      dateGeneration: new Date().toLocaleDateString('fr-FR'),
+    };
+
+    console.log('____ QuittanceService.printQuittanceSingle quittance:', quittance);
+    console.log('printQuittanceSingle — contexte:',context);
+
+    // 5. Appel au service PDF (décommentez selon votre implémentation)
+    // return this.pdfService.renderTemplate('quittance-single', context);
+    return context;
+  }
+
 
 }

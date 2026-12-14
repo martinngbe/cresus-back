@@ -1,0 +1,28 @@
+{{#> layouts/document}}
+  {{> quittance/header quittance=quittance}}
+  <main class="content">
+    {{> quittance/police quittance=quittance isFacultative=isFacultative}}
+    {{> quittance/emission quittance=quittance}}
+
+    <section class="section">
+      <h2 class="section-title">Capitaux & Risques</h2>
+      {{#if isEdp}}         {{> quittance/capitaux/edp quittance=quittance}}         {{/if}}
+      {{#if isXs}}          {{> quittance/capitaux/xs quittance=quittance}}          {{/if}}
+      {{#if isFacultative}} {{> quittance/capitaux/facultative quittance=quittance}} {{/if}}
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Primes & Commissions</h2>
+      {{#if isXs}}          {{> quittance/primes/xs quittance=quittance}}          {{/if}}
+      {{#if isFacultative}} {{> quittance/primes/facultative quittance=quittance}} {{/if}}
+    </section>
+
+    <div class="paysage-section page-break-before">
+      <h2 class="section-title">Flux financier</h2>
+      {{> quittance/flux/tranches quittance=quittance totalPrimeTranche=totalPrimeTranche totalPrimeCedee=totalPrimeCedee totalPrimeNette=totalPrimeNette}}
+      {{> quittance/flux/echeances-pmd quittance=quittance totalPrimeEcheancePmd=totalPrimeEcheancePmd}}
+    </div>
+
+    {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
+  </main>
+{{/layouts/document}}

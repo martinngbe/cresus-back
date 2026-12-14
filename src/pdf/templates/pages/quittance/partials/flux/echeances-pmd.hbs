@@ -1,0 +1,26 @@
+{{#if quittance.echeancesPmd.length}}
+  <div class="tranche-bloc">
+    <h2 class="section-title">Echéance PMD — {{quittance.echeancesPmd.length}} ligne(s)</h2>
+    <table class="data-table echeancesPmd-table">
+      <thead>
+        <tr><th>N°</th><th>Période</th><th>Date échéance</th><th style="text-align:right;">Prime</th></tr>
+      </thead>
+      <tbody>
+        {{#each quittance.echeancesPmd}}
+          <tr>
+            <td class="strong">{{this.numeroTranche}}</td>
+            <td>{{this.periode}}</td>
+            <td class="strong">{{this.dateEcheance}}</td>
+            <td class="amount">{{this.prime}}</td>
+          </tr>
+        {{/each}}
+      </tbody>
+      <tfoot>
+        <tr class="table-total">
+          <td colspan="3" style="text-align:right;">Sous-total</td>
+          <td class="amount">{{totalPrimeEcheancePmd}}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+{{/if}}

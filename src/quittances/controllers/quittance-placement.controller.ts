@@ -5,18 +5,20 @@ import {
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 
 import { CrudController } from 'src/common/crud/crud.controller';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions } from 'typeorm';
 import { QuittancePlacement } from '../entities/quittance-placement.entity';
 import { CreateQuittancePlacementDto } from '../dto/create-quittance-placement.dto';
 import { QuittancePlacementService } from '../services/quittance-placement.service';
 import { UpdateQuittancePlacementDto } from '../dto/update-quittance-placement.dto';
-import { OPERATION_SUCCES, success } from 'src/common/helper/response.helper';
+import { PdfService } from 'src/pdf/pdf.service';
 
 @ApiTags('Métier Affaires - QuittanceCessions')
 @Controller('quittance-placement')
 export class QuittancePlacementController extends CrudController<QuittancePlacement, 
 CreateQuittancePlacementDto, UpdateQuittancePlacementDto> {
-  constructor(private readonly quittancePlacementService: QuittancePlacementService) 
+  constructor(
+    private readonly quittancePlacementService: QuittancePlacementService
+  ) 
   {  super(quittancePlacementService);}
 
  
@@ -89,4 +91,5 @@ CreateQuittancePlacementDto, UpdateQuittancePlacementDto> {
       quittanceTrancheId===0?null:quittanceTrancheId,
       cessionLegaleId);
   }
+
 }

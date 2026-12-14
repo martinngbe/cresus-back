@@ -1,7 +1,7 @@
 @echo off
 
 REM Variables
-set IMAGE_NAME=reassurance-back
+set IMAGE_NAME=cresus-back
 set IMAGE_TAG=0.0.1
 if "%~1"=="" (set IMAGE_TAG=0.0.1) else (set IMAGE_TAG=%~1)
 set DOCKERHUB_USER=ngbemartin

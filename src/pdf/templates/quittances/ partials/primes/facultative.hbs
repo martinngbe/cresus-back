@@ -1,0 +1,21 @@
+<table class="tableau-principal">
+  <tr>
+    {{!-- COLONNE GAUCHE : PRIMES --}}
+    <td class="colonne">
+      <table class="sous-tableau">
+        <tr><td class="label">Prime Brute</td><td class="valeur">{{quittance.primeBrute}}</td></tr>
+        <tr><td class="label">Prime Cédée</td><td class="valeur">{{quittance.primeCedee}}</td></tr>
+        <tr><td class="label">Commission</td><td class="valeur">{{quittance.commission}}</td></tr>
+        <tr><td class="label">Prime Nette</td><td class="valeur">{{quittance.primeNette}}</td></tr>
+      </table>
+    </td>
+    {{!-- COLONNE DROITE : TAUX --}}
+    <td class="colonne colonne-droite">
+      <table class="sous-tableau">
+        <tr><td class="label">Taux Cédante</td><td class="valeur">{{quittance.tauxCedante}}</td></tr>
+        <tr><td class="label">Taux acceptée</td><td class="valeur">{{quittance.tauxAccepte}}</td></tr>
+        <tr><td class="label">Taux Cie</td><td class="valeur">{{quittance.tauxCommission}}</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>

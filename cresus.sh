@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-IMAGE_NAME="reassurance-back"
+IMAGE_NAME="cresus-back"
 IMAGE_TAG="0.0.1"
 if [ -n "$1" ]; then
     IMAGE_TAG="$1"

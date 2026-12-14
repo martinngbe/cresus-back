@@ -78,7 +78,7 @@ export class ActeurController extends CrudController<Acteur, CreateActeurDto, Up
     // console.log('______ query: ',query)
     // console.log('______ options: ',options)
     // console.log('______ acteurs: ',acteurs)
-    const html = this.pdfService.buildActeursListHtml(acteurs);
+    const html = this.pdfService.renderHtml('acteurs/list',acteurs);
    
     //console.log('html:',html)
     const pdfBuffer = await this.pdfService.generatePdf(html, 'liste-acteurs.pdf');
@@ -95,7 +95,7 @@ export class ActeurController extends CrudController<Acteur, CreateActeurDto, Up
   async printActeur(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
     const acteur = await this.service.findOne(id);
     
-    const html = this.pdfService.buildActeurHtml(acteur);
+    const html = this.pdfService.renderHtml('acteurs/single' ,acteur);
     const filename = `acteur-${acteur.numero || acteur.sigle || id}.pdf`;
     const pdfBuffer = await this.pdfService.generatePdf(html, filename);
 
@@ -106,5 +106,6 @@ export class ActeurController extends CrudController<Acteur, CreateActeurDto, Up
     });
     res.end(pdfBuffer);
   }
+
 
 }

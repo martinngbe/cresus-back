@@ -1,11 +1,11 @@
-import { Global, Module } from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
+import { Module, Global } from '@nestjs/common';
 import { PdfService } from './pdf.service';
+import { PdfConfig } from './pdf.config';
+import { HandlebarsLoader } from './handlebars-loader';
 
-@Global() // <-- Rend le module accessible partout
+@Global()
 @Module({
-  imports: [HttpModule], // Fournit le HttpService
-  providers: [PdfService],
-  exports: [PdfService], // 🌟 CRUCIAL : rend le service disponible aux autres modules
+  providers: [PdfService, HandlebarsLoader],
+  exports: [PdfService],
 })
 export class PdfModule {}

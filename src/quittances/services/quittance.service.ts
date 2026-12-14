@@ -297,16 +297,7 @@ async create(dto: CreateQuittanceDto): Promise<Quittance> {
       totalPrimeEcheancePmd: formatDecimal(totalPrimeEcheancePmd),
       dateGeneration: new Date().toLocaleDateString('fr-FR'),
     };
-/*
-    console.log('printQuittanceSingle — contexte prêt', {
-      quittanceId,
-      tranches: context.quittance.quittanceTranches.length,
-      placements: context.quittance.quittancePlacements.length,
-      echeancesPmd: context.quittance.echeancesPmd.length,
-      totalPrimeCedee: context.totalPrimeCedee,
-      totalPrimeNette: context.totalPrimeNette,
-    });
-*/
+
     console.log('____ QuittanceService.printQuittanceSingle quittance:', quittance);
     console.log('printQuittanceSingle — contexte:',context);
 
@@ -314,4 +305,6 @@ async create(dto: CreateQuittanceDto): Promise<Quittance> {
     // return this.pdfService.renderTemplate('quittance-single', context);
     return context;
   }
+
+  
 }
