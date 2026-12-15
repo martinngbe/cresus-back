@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>/* =========================================
+   STYLE GLOBAL : SOBRE & VINTAGE
+   ========================================= */
+:root {
+  --color-bg: #FDFBF7;
+  --color-text: #2C2A28;
+  --color-accent: #5C534A;
+  --color-border: #D1C7B8;
+  --color-muted: #8C7B6C;
+  --font-title: 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body, html {
+  margin: 0; padding: 0;
+  background-color: white;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.majuscules { text-transform: uppercase; }
+.page { padding: 10mm; box-sizing: border-box; }
+
+@page {
+  margin: 10mm;
+  @bottom-center {
+    content: "Page " counter(page) "/" counter(pages);
+    font-size: 9pt; color: #8C7B6C;
+    font-variant: small-caps; letter-spacing: 1px;
+  }
+}
+
+/* Page nommée "paysage" pour les tableaux larges */
+@page paysage {
+  size: A4 landscape;
+  margin: 10mm 10mm 15mm 10mm;
+  /* ⚠️ le footer doit être REDÉCLARÉ ici, sinon il disparaît en paysage */
+  @bottom-center {
+    content: "Page " counter(page) "/" counter(pages);
+    font-size: 9pt; color: #8C7B6C;
+    font-variant: small-caps; letter-spacing: 1px;
+  }
+}
+
+/* Conteneur qui active la page paysage */
+.paysage-section {
+  page: paysage;
+  break-before: page;   /* On entre en paysage sur une nouvelle page */
+  break-after: page;    /* On revient en portrait sur une nouvelle page */
+}
+
+.header {
+  border-top: 3px double var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+  padding: 15px 0; text-align: center; margin-bottom: 30px;
+}
+.header-title {
+  font-family: var(--font-title); font-size: 20pt;
+  letter-spacing: 2px; text-transform: uppercase; margin: 0;
+}
+.header-subtitle {
+  font-family: var(--font-title); font-size: 11pt;
+  color: var(--color-muted); margin-top: 5px; font-style: italic;
+}
+.footer {
+  border-top: 1px solid var(--color-accent);
+  border-bottom: 3px double var(--color-accent);
+  padding: 10px 0; text-align: center; margin-top: 40px;
+  font-size: 8.5pt; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--color-muted); font-variant: small-caps;
+}
+
+.section { margin-bottom: 25px; }
+.section-title {
+  font-family: var(--font-title); font-size: 13pt;
+  color: var(--color-accent); border-bottom: 1px solid var(--color-border);
+  padding-bottom: 5px; margin-bottom: 15px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+.data-table, .info-grid { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.data-table th, .info-grid th {
+  font-family: var(--font-title); text-transform: uppercase;
+  font-size: 9pt; letter-spacing: 0.5px; color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent); padding: 8px 6px; text-align: left;
+}
+.data-table td, .info-grid td {
+  padding: 8px 6px; border-bottom: 1px solid var(--color-border); vertical-align: top;
+}
+.data-table tbody tr:nth-child(even) td { background-color: rgba(209,199,184,0.15); }
+.info-grid th {
+  font-style: italic; text-transform: none; font-weight: normal;
+  color: var(--color-muted); border-bottom: 1px dashed var(--color-border);
+}
+
+.badge {
+  display: inline-block; padding: 2px 8px; background-color: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: 2px; font-size: 9pt;
+  color: var(--color-accent); margin-right: 4px; font-variant: small-caps; letter-spacing: 0.5px;
+}
+.empty { color: var(--color-muted); font-style: italic; font-size: 9pt; }
+.strong { font-weight: bold; color: var(--color-text); }</style>
+  <style></style>
+</head>
+<body>
+  <div class="page">
+      <div class="quittance-header">
+        <div>
+          <h1 class="quittance-number">QUITTANCE N° QAT-26-00082</h1>
+          <p>AFFAIRE NOUVELLE</p>
+        </div>
+        <div class="quittance-badges">
+            <span class="badge-status badge-active">Active</span>
+          <span class="badge-status">XOF</span>
+          <span class="badge-status">Cours : 1,00</span>
+        </div>
+      </div>  <main class="content">
+        <section class="section">
+          <h2 class="section-title">Police N°PAT-26-00082</h2>
+          <div class="quittance-badges">
+              <span class="badge-status badge-active">ACCEPTATION</span>
+              <span class="badge-status badge-active majuscules">Traité</span>
+              <span class="badge-status badge-active">IARD</span>
+          </div>
+          <table class="info-grid police-table">
+            <tr><td class="police-label">Nature offre</td><td class="police-value">EXCEDENT DE SINISTRE PAR RISQUE</td></tr>
+            <tr><td class="police-label">Sous Branche</td><td class="police-value">RC DECENNALE</td></tr>
+            <tr><td class="police-label">Cédante</td><td class="police-value">NSIA ASSURANCES SENEGAL</td></tr>
+            <tr><td class="police-label">Courtier</td><td class="police-value">&lt;AUCUN&gt;</td></tr>
+          </table>
+        </section>    <section class="section">
+          <h2 class="section-title">Émission</h2>
+          <table class="info-grid">
+            <tr>
+              <th>Date d'émission</th><td>16 novembre 2026</td>
+              <th>Date d'effet</th>
+              <td>01 janvier 2026</td>
+            </tr>
+            <tr>
+              <th>Date d'échéance</th>
+              <td>31 décembre 2026</td>
+              <th>Avis d'échéance</th><td class="amount">30 jours</td>
+            </tr>
+            <tr>
+              <th>Nbre Échéance PMD</th><td class="amount">4</td>
+              <th>Nbre Tranche</th><td class="amount">1</td>
+            </tr>
+            <tr>
+              <th>Avis sinistre</th><td class="amount">30,00</td>
+              <th>Sinistre au comptant</th><td class="amount">12 000 000,00</td>
+            </tr>
+          </table>
+        </section>
+        <section class="section">
+          <h2 class="section-title">Capitaux & Risques</h2>
+          
+                    <table class="info-grid">
+      <tr>
+        <th>Portée</th><td class="amount">450 000 000,00</td>
+        <th>Priorité</th><td class="amount">50 000 000,00</td>
+      </tr>
+    </table>          
+          
+        </section>
+    
+        <section class="section">
+          <h2 class="section-title">Primes & Commissions</h2>
+                    <table class="info-grid">
+      <tr>
+        <th>Estimation Prime</th><td class="amount">81 046 320,00</td>
+        <th></th><td class="amount"></td>
+      </tr>
+    </table>          
+          
+        </section>
+    
+        <div class="paysage-section">
+          <h2 class="section-title">Flux financier</h2>
+            <h2 class="section-title">Répartition par tranche</h2>
+              <div class="tranche-bloc">
+                <div class="tranche-bloc-header">
+                  <h3 class="tranche-bloc-title">Tranche N° 1</h3>
+                  <div class="tranche-bloc-meta">
+                    Priorité : <strong>50 000 000,00</strong> &nbsp;|&nbsp;
+                    Portée : <strong>450 000 000,00</strong> &nbsp;|&nbsp;
+                    Est. prime : <strong>81 046 320,00</strong> &nbsp;|&nbsp;
+                    Taux prime : <strong>13,11 %</strong> &nbsp;|&nbsp;
+                    Prime tranche : <strong>10 626 793,48</strong>
+                  </div>
+                </div>
+          
+                <p class="tranche-subtitle">Placements (sécurité) — 3 ligne(s)</p>
+          
+                  <table class="data-table placements-table">
+                    <thead>
+                      <tr>
+                        <th>Rétrocessionnaire</th><th>N° RAT</th><th>Nature</th><th>Taux Cession</th>
+                        <th>Estimation Prime</th><th>Prime Cédée</th><th>Commission</th><th>Prime Nette</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                          <td class="strong">AFRICA RE</td>
+                          <td>RAT-26-00249</td>
+                          <td>LEGALE</td>
+                          <td class="amount">5,00 %</td>
+                          <td class="amount">81 046 320,00</td>
+                          <td class="amount">4 052 316,00</td>
+                          <td class="amount">0,00</td>
+                          <td class="amount">4 052 316,00</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">CICA RE LOME</td>
+                          <td>RAT-26-00250</td>
+                          <td>LEGALE</td>
+                          <td class="amount">20,00 %</td>
+                          <td class="amount">81 046 320,00</td>
+                          <td class="amount">16 209 264,00</td>
+                          <td class="amount">0,00</td>
+                          <td class="amount">16 209 264,00</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">SENE RE</td>
+                          <td>RAT-26-00251</td>
+                          <td>LEGALE</td>
+                          <td class="amount">15,00 %</td>
+                          <td class="amount">81 046 320,00</td>
+                          <td class="amount">12 156 948,00</td>
+                          <td class="amount">0,00</td>
+                          <td class="amount">12 156 948,00</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr class="table-total">
+                        <td colspan="5" style="text-align:right;">Sous-total tranche N° 1</td>
+                        <td class="amount">32 418 528,00</td>
+                        <td class="amount">—</td>
+                        <td class="amount">32 418 528,00</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+              </div>
+          
+            <table class="data-table" style="margin-top:20px;">
+              <tfoot>
+                <tr class="table-total">
+                  <td style="text-align:right; font-weight:bold;">TOTAL GÉNÉRAL — 1 tranche(s)</td>
+                  <td class="amount">10 626 793,48</td>
+                  <td class="amount">32 418 528,00</td>
+                  <td class="amount">32 418 528,00</td>
+                </tr>
+              </tfoot>
+            </table>
+            <div class="tranche-bloc">
+              <h2 class="section-title">Echéance PMD — 4 ligne(s)</h2>
+              <table class="data-table echeancesPmd-table">
+                <thead>
+                  <tr><th>N°</th><th>Période</th><th>Date échéance</th><th style="text-align:right;">Prime</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <td class="strong">1</td>
+                      <td>Période N°1</td>
+                      <td class="strong">01 février 2026</td>
+                      <td class="amount">2 656 698,37</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">2</td>
+                      <td>Période N°2</td>
+                      <td class="strong">01 mai 2026</td>
+                      <td class="amount">2 656 698,37</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">3</td>
+                      <td>Période N°3</td>
+                      <td class="strong">01 août 2026</td>
+                      <td class="amount">2 656 698,37</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">4</td>
+                      <td>Période N°4</td>
+                      <td class="strong">01 novembre 2026</td>
+                      <td class="amount">2 656 698,37</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="table-total">
+                    <td colspan="3" style="text-align:right;">Sous-total</td>
+                    <td class="amount">10 626 793,48</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+        </div>
+    
+        <footer class="footer">
+          Quittance N° QAT-26-00082 — Document généré le 15/12/2026 — Consultation Interne
+        </footer>  </main>
+  </div>
+</body>
+</html>

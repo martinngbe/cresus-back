@@ -28,6 +28,7 @@ import { QuittanceTrancheController } from './controllers/quittance-tranche.cont
 import { QuittanceTrancheService } from './services/quittance-tranche.service';
 import { CessionLegale } from 'src/referentiel/entities/cession-legale.entity';
 import { NaturePlacement } from 'src/referentiel/entities/nature-placement.entity';
+import { QuittancePdfContextService } from './services/quittance-pdf-context.service';
 
 /**
  * Cœur métier "Affaires" : quittances d'acceptation, leurs rétrocessions
@@ -69,6 +70,7 @@ import { NaturePlacement } from 'src/referentiel/entities/nature-placement.entit
     QuittanceCalculService,
     QuittancePlacementService,
     QuittancePlacementCalculService ,
+    QuittancePdfContextService,
     EcheancePmdService,
     TempQuittanceService,
     TempObjetAssureService
@@ -79,6 +81,7 @@ import { NaturePlacement } from 'src/referentiel/entities/nature-placement.entit
     QuittanceCalculService,
     QuittancePlacementService ,
     QuittancePlacementCalculService ,
+    QuittancePdfContextService,
     EcheancePmdService,
     TempQuittanceService,
     TempObjetAssureService

@@ -1,0 +1,282 @@
+/* =========================================
+   MISE EN PAGE SPÉCIFIQUE : FICHE QUITTANCE
+   (Adaptée pour WeasyPrint)
+   ========================================= */
+
+/* En-tête : table à 2 colonnes au lieu de flexbox */
+.quittance-header {
+  display: table;
+  width: 100%;
+  border-bottom: 3px double var(--color-accent);
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.quittance-header > div:first-child {
+  display: table-cell;
+  vertical-align: top;
+  width: 70%;
+}
+
+.quittance-badges {
+  display: table-cell;
+  vertical-align: top;
+  text-align: right;
+  width: 30%;
+}
+
+.quittance-number {
+  font-family: var(--font-title);
+  font-size: 22pt;
+  font-weight: bold;
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.quittance-police {
+  font-family: var(--font-title);
+  font-size: 11pt;
+  color: var(--color-muted);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+
+.badge-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--color-accent);
+  font-size: 9pt;
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.badge-active {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.majuscules {
+  text-transform: uppercase;
+}
+
+.badge-annulee {
+  background-color: #8B4513;
+  color: var(--color-bg);
+  border-color: #8B4513;
+}
+
+/* Grille d'informations (4 colonnes) */
+.info-grid th {
+  width: 25%;
+  font-weight: normal;
+  color: var(--color-muted);
+  font-style: italic;
+  text-transform: none;
+  border-bottom: 1px dashed var(--color-border);
+  padding: 6px 8px;
+}
+
+.info-grid td {
+  width: 25%;
+  font-weight: bold;
+  color: var(--color-text);
+  border-bottom: 1px dashed var(--color-border);
+  padding: 6px 8px;
+}
+
+/* Montants alignés à droite (style monospace) */
+.amount {
+  text-align: right;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* Tables de données */
+.data-table th {
+  font-size: 8.5pt;
+  padding: 6px 4px;
+}
+
+.data-table td {
+  font-size: 9.5pt;
+  padding: 6px 4px;
+}
+
+.data-table td.amount {
+  font-family: 'Courier New', Courier, monospace;
+  text-align: right;
+}
+
+/* Largeurs colonnes : Placements */
+.placements-table th:nth-child(1), .placements-table td:nth-child(1) { width: 20%; }
+.placements-table th:nth-child(2), .placements-table td:nth-child(2) { width: 12%; }
+.placements-table th:nth-child(3), .placements-table td:nth-child(3) { width: 10%; }
+.placements-table th:nth-child(4), .placements-table td:nth-child(4) { width: 13%; }
+.placements-table th:nth-child(5), .placements-table td:nth-child(5) { width: 13%; }
+.placements-table th:nth-child(6), .placements-table td:nth-child(6) { width: 8%; }
+.placements-table th:nth-child(7), .placements-table td:nth-child(7) { width: 12%; }
+.placements-table th:nth-child(8), .placements-table td:nth-child(8) { width: 12%; }
+
+/* Largeurs colonnes : Tranches */
+.tranches-table th:nth-child(1), .tranches-table td:nth-child(1) { width: 5%; text-align: center; }
+.tranches-table th:nth-child(2), .tranches-table td:nth-child(2) { width: 20%; text-align: right; }
+.tranches-table th:nth-child(3), .tranches-table td:nth-child(3) { width: 20%; text-align: right; }
+.tranches-table th:nth-child(4), .tranches-table td:nth-child(4) { width: 20%; text-align: right; }
+.tranches-table th:nth-child(5), .tranches-table td:nth-child(5) { width: 15%; text-align: center; }
+.tranches-table th:nth-child(6), .tranches-table td:nth-child(6) { width: 20%; text-align: right; }
+
+/* Largeurs colonnes : EchéancePmd */
+.echeancesPmd-table th:nth-child(1), .echeancesPmd-table td:nth-child(1) { width: 5%; }
+.echeancesPmd-table th:nth-child(2), .echeancesPmd-table td:nth-child(2) { width: 15%; }
+.echeancesPmd-table th:nth-child(3), .echeancesPmd-table td:nth-child(3) { width: 25%; }
+.echeancesPmd-table th:nth-child(4), .echeancesPmd-table td:nth-child(4) { width: 55%; text-align: right; }
+
+/* Table Police spécifique */
+.section .police-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.section .police-table .police-label {
+  width: 20%;
+  font-family: var(--font-title);
+  font-weight: bold;
+  color: var(--color-text);
+  font-style: normal;
+  text-transform: none;
+  padding: 8px 10px;
+  border-bottom: 1px dashed var(--color-border);
+  vertical-align: top;
+}
+
+.section .police-table .police-value {
+  width: 80%;
+  font-weight: normal;
+  color: var(--color-text);
+  padding: 8px 10px;
+  border-bottom: 1px dashed var(--color-border);
+  vertical-align: top;
+}
+
+/* Totaux en bas de table */
+.table-total {
+  font-weight: bold;
+  background-color: rgba(92, 83, 74, 0.08);
+}
+
+.table-total td {
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding: 8px 6px;
+}
+
+/* Bloc tranche (en-tête + placements) */
+.tranche-bloc {
+  margin-bottom: 28px;
+  page-break-inside: avoid;
+}
+
+/* En-tête de tranche : table au lieu de flex */
+.tranche-bloc-header {
+  display: table;
+  width: 100%;
+  background-color: rgba(92, 83, 74, 0.08);
+  border-left: 4px solid var(--color-accent);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.tranche-bloc-header > h3 {
+  display: table-cell;
+  vertical-align: middle;
+  width: 40%;
+}
+
+.tranche-bloc-header > div {
+  display: table-cell;
+  vertical-align: middle;
+  width: 60%;
+  text-align: right;
+}
+
+.tranche-bloc-title {
+  font-family: var(--font-title);
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 0;
+}
+
+.tranche-bloc-meta {
+  font-size: 9pt;
+  color: var(--color-muted);
+}
+
+.tranche-bloc-meta strong {
+  color: var(--color-text);
+}
+
+.tranche-subtitle {
+  font-family: var(--font-title);
+  font-size: 10pt;
+  font-style: italic;
+  color: var(--color-muted);
+  margin: 10px 0 6px 0;
+}
+
+.empty {
+  color: var(--color-muted);
+  font-style: italic;
+  font-size: 9.5pt;
+  padding: 6px 0;
+}
+
+/* Tableau principal à 2 colonnes */
+.tableau-taux-prime-fac {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.colonne-50 {
+  vertical-align: top;
+  width: 50%;
+  padding-right: 15px;
+}
+
+/* Tableaux internes pour aligner libellés et valeurs */
+.sous-tableau {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sous-tableau td {
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+/* Style des libellés */
+.label {
+  text-align: left;
+  color: #222;
+}
+
+/* Style des valeurs (chiffres) */
+.valeur {
+  text-align: right;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Espacement spécifique pour la colonne de droite */
+.colonne-droite .label {
+  padding-left: 15px;
+}
+
+.page-break-before {
+  page-break-before: always;
+}

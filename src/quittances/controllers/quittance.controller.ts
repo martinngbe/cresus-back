@@ -13,6 +13,7 @@ import {  FindManyOptions, Like, Raw } from 'typeorm';
 import { Response } from 'express';
 import { PdfService } from 'src/pdf/pdf.service';
 import { QuittancePdfContextService } from '../services/quittance-pdf-context.service';
+import * as fs from 'fs';
 
 @ApiTags('Métier Affaires - Quittances')
 @Controller('quittance')
@@ -176,6 +177,7 @@ async printEcheance(@Param('id', ParseIntPipe) id: number, @Res() res: Response)
 private async sendPdf(pagePath: string, id: number, res: Response) {
   const ctx = await this.quittanceService.printQuittanceSingle(id);
   const html = this.pdfService.renderHtml(pagePath, ctx);
+  fs.writeFileSync('/tmp/debug-quittance.html', html, 'utf8');
   const pdf = await this.pdfService.generatePdf(html);
   const filename = `Quittance-${ctx.quittance.numero}.pdf`; // ✅ .numero est dans ctx.quittance
   res.set({ 'Content-Type': 'application/pdf',

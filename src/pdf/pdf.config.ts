@@ -1,43 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as path from 'path';
+import path from 'path';
 
 @Injectable()
 export class PdfConfig {
   constructor(private configService: ConfigService) {}
 
+  get weasyPrintUrl(): string {
+    return this.configService.get<string>('WEASYPRINT_URL', 
+       process.env.PDF_SERVICE_URL || 'http://cresus-pdf:8000');
+  }
+
+  get weasyPrintTimeout(): number {
+    return this.configService.get<number>('WEASYPRINT_TIMEOUT_MS', 10000);
+  }
+
   get templatesDir(): string {
     return path.join(__dirname, 'templates');
   }
 
-  get partialsDir(): string {
-    return path.join(this.templatesDir, 'partials');
-  }
-
-  get layoutsDir(): string {
-    return path.join(this.templatesDir, 'layouts');
-  }
-
   get stylesDir(): string {
     return path.join(this.templatesDir, 'styles');
-  }
-
-  get pagesDir(): string {
-    return path.join(this.templatesDir, 'pages');
-  }
-
-  get puppeteerOptions(): any {
-    return {
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    };
-  }
-
-  get pdfOptions(): any {
-    return {
-      format: 'A4',
-      printBackground: true,
-      margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' },
-    };
   }
 }

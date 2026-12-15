@@ -1,3 +1,4 @@
+// src/pdf/handlebars-loader.ts
 import * as fs from 'fs';
 import * as path from 'path';
 import * as handlebars from 'handlebars';
@@ -10,36 +11,39 @@ export class HandlebarsLoader implements OnModuleInit {
 
   private readonly templatesDir = path.join(__dirname, 'templates');
   private readonly globalPartialsDir = path.join(this.templatesDir, 'partials');
+  private readonly layoutsDir = path.join(this.templatesDir, 'layouts');
   private readonly pagesDir = path.join(this.templatesDir, 'pages');
   private readonly stylesDir = path.join(this.templatesDir, 'styles');
 
   onModuleInit() {
     this.registerHelpers();
-    this.registerGlobalPartials();   // templates/partials/**
-    this.registerEntityPartials();   // templates/pages/<entite>/partials/**
-    this.logger.log(`✅ ${handlebars.partials && Object.keys((handlebars as any).partials || {}).length} partials enregistrés`);
+    this.registerGlobalPartials();
+    this.registerLayouts();       // ← NOUVEAU
+    this.registerEntityPartials();
+    this.logRegisteredPartials(); // ← NOUVEAU (debug)
   }
 
-  /* ---------- Enregistrement des partials ---------- */
+  /* ---------- Enregistrement ---------- */
 
   private registerGlobalPartials(): void {
     this.walk(this.globalPartialsDir, '');
+  }
+
+  private registerLayouts(): void {
+    // Enregistre layouts/document.hbs sous le nom "layouts/document"
+    this.walk(this.layoutsDir, 'layouts');
   }
 
   private registerEntityPartials(): void {
     if (!fs.existsSync(this.pagesDir)) return;
     for (const entity of fs.readdirSync(this.pagesDir)) {
       const partials = path.join(this.pagesDir, entity, 'partials');
-      if (fs.existsSync(partials)) this.walk(partials, entity); // préfixe = nom d'entité
+      if (fs.existsSync(partials)) this.walk(partials, entity);
     }
   }
 
-  /**
-   * Parcours récursif.
-   * prefix=''      → 'badge'
-   * prefix='quittance' → 'quittance/header', 'quittance/capitaux/edp'
-   */
   private walk(dir: string, prefix: string, rel = ''): void {
+    if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) {
@@ -61,20 +65,29 @@ export class HandlebarsLoader implements OnModuleInit {
   /* ---------- API publique ---------- */
   compile(pagePath: string): HandlebarsTemplateDelegate {
     const file = path.join(this.pagesDir, `${pagePath}.hbs`);
+    this.logger.log(`____ HandlebarsLoader.compile file: ${file}`);
+    if (!fs.existsSync(file)) {
+      throw new Error(`Template introuvable: ${file}`);
+    }
     if (this.cache.has(file)) return this.cache.get(file)!;
     const tpl = handlebars.compile(fs.readFileSync(file, 'utf8'));
     this.cache.set(file, tpl);
     return tpl;
   }
 
-  /** Retourne le CSS spécifique de l'entité (1er segment du chemin) */
-  getSpecificCss(pagePath: string): string {
-    const entity = pagePath.split('/')[0];
-    const file = path.join(this.stylesDir, `${entity}.css`);
+  getSpecificCss(entityName: string): string {
+    const file = path.join(this.stylesDir, `${entityName}.css`);
     return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   }
 
   getBaseCss(): string {
     return fs.readFileSync(path.join(this.stylesDir, 'base.css'), 'utf8');
+  }
+
+  /* ---------- DEBUG : liste tous les partials enregistrés ---------- */
+  private logRegisteredPartials(): void {
+    const partials = Object.keys((handlebars as any).partials || {});
+    this.logger.log(`📦 ${partials.length} partial(s) enregistrés :`);
+    partials.forEach((p) => this.logger.log(`   → ${p}`));
   }
 }

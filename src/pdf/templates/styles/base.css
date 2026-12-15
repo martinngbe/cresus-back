@@ -13,12 +13,13 @@
 
 body, html {
   margin: 0; padding: 0;
-  background-color: transparent;
+  background-color: white;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 10.5pt;
   line-height: 1.5;
   -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .majuscules { text-transform: uppercase; }

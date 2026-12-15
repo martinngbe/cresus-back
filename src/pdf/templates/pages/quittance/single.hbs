@@ -17,10 +17,21 @@
       {{#if isFacultative}} {{> quittance/primes/facultative quittance=quittance}} {{/if}}
     </section>
 
-    <div class="paysage-section page-break-before">
+    <div class="paysage-section">
       <h2 class="section-title">Flux financier</h2>
-      {{> quittance/flux/tranches quittance=quittance totalPrimeTranche=totalPrimeTranche totalPrimeCedee=totalPrimeCedee totalPrimeNette=totalPrimeNette}}
-      {{> quittance/flux/echeances-pmd quittance=quittance totalPrimeEcheancePmd=totalPrimeEcheancePmd}}
+        {{#if isXs}}
+                {{> quittance/flux/tranches 
+                  quittance=quittance 
+                  totalPrimeTranche=totalPrimeTranche 
+                  totalPrimeCedee=totalPrimeCedee 
+                  totalPrimeNette=totalPrimeNette
+                }}     
+               
+                {{> quittance/flux/echeances-pmd 
+                  quittance=quittance 
+                  totalPrimeEcheancePmd=totalPrimeEcheancePmd
+                }}
+        {{/if}}
     </div>
 
     {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
