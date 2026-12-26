@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { CrudController } from '../../common/crud/crud.controller';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions, ILike, Like } from 'typeorm';
 import { CreateNatureOffreDto } from '../dto/create-nature-offre.dto';
 import { UpdateNatureOffreDto } from '../dto/update-nature-offre.dto';
 import { NatureOffre } from '../entities/nature-offre.entity';
@@ -56,7 +56,7 @@ export class NatureOffreController extends CrudController<NatureOffre, CreateNat
         // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
         const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
           ...baseWhere,
-          [field]: Like(searchTerm),
+          [field]: ILike(searchTerm),
         }));
   
         options.where = searchConditions;

@@ -9,6 +9,7 @@ import {
 import { BaseEntity } from "src/common/entities/base.entity";
 import { Acteur } from "src/acteurs/entities/acteur.entity";
 import { Sinistre } from "./sinistre.entity";
+import { SmallIntBooleanTransformer } from "src/common/transformers/smallint-boolean.transformer";
 
 @Entity("sinistre_acteur")
 //@Unique(["sinistreId", "acteurId"]) // évite les doublons
@@ -31,7 +32,11 @@ export class SinistreActeur extends BaseEntity {
   acteur!: Acteur;
 
   // Annulation
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
 }

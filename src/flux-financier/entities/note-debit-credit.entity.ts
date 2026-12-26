@@ -8,6 +8,7 @@ import { ReglementDetail } from './reglement-detail.entity';
 import { SinistreReglementQuittance } from 'src/sinistres/entities/sinistre-reglement-quittance.entity';
 import { EcheancePmd } from './echeance-pmd.entity';
 import { SinistreReglementQuittancePlacement } from 'src/sinistres/entities/sinistre-reglement-quittance-placement.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /**
  * Note de débit / crédit : pièce comptable générée à partir d'une
@@ -81,20 +82,40 @@ export class NoteDebitCredit extends BaseEntity {
   @Column({ name: 'sinistre_evaluation_id', nullable: true })
   sinistreEvaluationId?: number;
 
-  @Column({ name: 'is_placement', default: false })
+  @Column({ name: 'is_placement',      
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isPlacement: boolean=false;
 
-  @Column({ name: 'is_proportionnel', default: true })
+  @Column({ name: 'is_proportionnel',     
+      type: 'smallint', 
+      default: 1,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isProportionnel: boolean=false;
 
-  @Column({ name: 'is_fac', default: false })
+  @Column({ name: 'is_fac',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isFac: boolean=false;
 
-  @Column({ name: 'is_sinistre', default: false })
+  @Column({ name: 'is_sinistre',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isSinistre: boolean=false;
 
   // true = débit, false = crédit
-  @Column({ name: 'is_debit', default: true })
+  @Column({ name: 'is_debit',     
+      type: 'smallint', 
+      default: 1,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isDebit: boolean=false;
 
   @Column({ name: 'devise_id' })
@@ -107,7 +128,11 @@ export class NoteDebitCredit extends BaseEntity {
   montant: number=0;
 
   // Annulation
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
   @Column({ name: 'note_debit_credit_id_annule', nullable: true })
   noteDebitCreditIdAnnule?: number;

@@ -4,7 +4,7 @@ import { CrudController } from 'src/common/crud/crud.controller';
 import { CreatePoliceDto } from '../dto/create-police.dto';
 import { UpdatePoliceDto } from '../dto/update-police.dto';
 import { Police } from '../entities/police.entity';
-import { FindManyOptions, IsNull, Like } from 'typeorm';
+import { FindManyOptions, ILike, IsNull, Like } from 'typeorm';
 import { PoliceService } from '../services/police.service';
 
 @ApiTags('Police')
@@ -37,11 +37,12 @@ export class PoliceController extends CrudController<Police, CreatePoliceDto, Up
             //  Filtres exacts (AND)
             const baseWhere: any = {};
               // 2. Gestion du filtre assureId (null ou valeur spécifique)
-            if ( !query.assureId || query.assureId === 'null' || query.assureId === null) {
-              // Filtre pour récupérer les polices SANS assure
-              baseWhere.assure = IsNull(); 
+            // if ( !query.assureId || query.assureId === 'null' || query.assureId === null) {
+            //   // Filtre pour récupérer les polices SANS assure
+            //   baseWhere.assure = IsNull(); 
               
-            } else if (query.assureId) {
+            // } else 
+            if (query.assureId) {
               // Filtre pour un assure spécifique
               baseWhere.assure = { id: parseInt(query.assureId, 10) };               
             }
@@ -55,7 +56,7 @@ export class PoliceController extends CrudController<Police, CreatePoliceDto, Up
             if (query.isCession ) {
               baseWhere.isCession = query.isCession==='true';
             }  
-             if (query.isFac ) {
+            if (query.isFac ) {
               baseWhere.isFac = query.isFac==='true';
             } 
 
@@ -65,7 +66,7 @@ export class PoliceController extends CrudController<Police, CreatePoliceDto, Up
               const searchTerm = `%${query.search}%`;      
               const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
                 ...baseWhere, // ✅ Préserve les filtres de relations (police, natureOffre)
-                [field]: Like(searchTerm),
+                [field]: ILike(searchTerm),
               }));
               options.where = searchConditions;
             } else {

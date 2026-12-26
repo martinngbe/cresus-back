@@ -12,6 +12,7 @@ import {
 import { Exclude } from 'class-transformer';
 import * as bcrypt from 'bcryptjs';
 import { Role } from './role.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 @Entity('utilisateur')
 export class Utilisateur {
@@ -31,7 +32,11 @@ export class Utilisateur {
   @Column({ name: 'prenoms', length: 255 })
   prenoms!: string;
 
-  @Column({ name: 'is_active', default: true })
+  @Column({ name: 'is_active', 
+    type: 'smallint', 
+    default: 0,
+    transformer: new SmallIntBooleanTransformer()  
+  })
   isActive: boolean = true;
 
   @Column({ name: 'last_login_at', type: 'timestamp', nullable: true })

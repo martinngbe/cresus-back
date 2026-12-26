@@ -4,6 +4,7 @@ import { Sinistre } from './sinistre.entity';
 import { SinistreReglement } from './sinistre-reglement.entity';
 import { Quittance } from 'src/quittances/entities/quittance.entity';
 import { QuittancePlacement } from 'src/quittances/entities/quittance-placement.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Quote-part cédée d'un règlement de sinistre.
  * On se prépare à regler la Quote-part cédée (tout ou fraction)
@@ -50,7 +51,11 @@ export class SinistreReglementQuittancePlacement extends BaseEntity {
   montant: number=0;
 
   // Annulation
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
   @Column({ name: 'sinistre_reglement_placement_id_annule', nullable: true })

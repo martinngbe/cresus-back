@@ -1,5 +1,6 @@
 import { Column, Entity } from 'typeorm';
 import { BaseEntity } from '../../common/entities/base.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 @Entity('campagne')
 export class Campagne extends BaseEntity {
@@ -16,7 +17,11 @@ export class Campagne extends BaseEntity {
   dateFin!: Date;
 
   
-  @Column({ name: 'is_actif', default: false })
+  @Column({ name: 'is_actif',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    })
   isActif: boolean=false;
 
 }

@@ -5,6 +5,7 @@ import { Acteur } from '../../acteurs/entities/acteur.entity';
 import { Assure } from '../../acteurs/entities/assure.entity';
 import { NatureOffre } from 'src/referentiel/entities/nature-offre.entity';
 import { Quittance } from 'src/quittances/entities/quittance.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /**
  * Police d'assurance cédée en réassurance (acceptation ou cession selon
@@ -16,19 +17,35 @@ export class Police extends BaseEntity {
   @Column({nullable:true , unique: true, update: false})
   numero!: string;
 
-  @Column({ name: 'is_reconduction_tacite', default: false })
+  @Column({ name: 'is_reconduction_tacite',      
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isReconductionTacite!: boolean;
 
-  @Column({ name: 'is_iard', default: false })
+  @Column({ name: 'is_iard',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isIard!: boolean; // IARD | VIE
 
   // FAC | TRAITE  
   // On veut reduire le nombre de jointure
   // cette information peut être lu dans NatureOffre
-  @Column({ name: 'is_fac', default: false })
+  @Column({ name: 'is_fac',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isFac!: boolean; // FAC | TRAITE
 
-  @Column({ name: 'is_cession', default: false })
+  @Column({ name: 'is_cession',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isCession!: boolean;  //  CESSION | ACCEPTATION
 
 

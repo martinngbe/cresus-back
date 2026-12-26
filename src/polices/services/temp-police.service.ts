@@ -75,7 +75,7 @@ export class TempPoliceService extends CrudService<TempPolice> {
     }
 
 
-     /**
+  /**
    * Transfère une TempPolice et ses TempQuittance vers Police / Quittance,
    * en conservant le lien père/fils, puis purge les données temporaires.
    * Tout ou rien : une erreur annule l'ensemble.
@@ -132,14 +132,13 @@ export class TempPoliceService extends CrudService<TempPolice> {
       loadEagerRelations: false,
       order: { id: 'ASC' },
     });
-     console.log('CHAMPS_QUITTANCE:', CHAMPS_QUITTANCE)
+    console.log('CHAMPS_QUITTANCE:', CHAMPS_QUITTANCE)
     console.log('tempQuittances:', tempQuittances)
     const quittanceRepo = tx.getRepository(Quittance);
     for (const tq of tempQuittances) {
               // 1. Copie des champs bruts
               const data: Record<string, unknown> = {};
               for (const champ of CHAMPS_QUITTANCE) data[champ] = tq[champ];
-
               // 2. ✅ Calcul des champs dérivés (primeCedee, primeAcceptee, primeNette, commissionFixe)
               const calculee = this.quittanceCalculService.appliquer(data as Partial<Quittance>);
 
@@ -156,6 +155,7 @@ export class TempPoliceService extends CrudService<TempPolice> {
                   ...calculee,          // ✅ fusionne les champs dérivés
                   numero: numeroQuittance, // ✅ en dernier : jamais écrasé par data
                   policeId: police.id,
+                  isAnnule: false, 
                 }),
               );
       }

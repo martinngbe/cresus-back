@@ -3,7 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { CrudController } from '../../common/crud/crud.controller';
 
 
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions, ILike, Like } from 'typeorm';
 import { CreateCessionLegaleDto } from '../dto/create-cession-legale.dto';
 import { UpdateCessionLegaleDto } from '../dto/update-cession-legale.dto';
 import { CessionLegale } from '../entities/cession-legale.entity';
@@ -55,7 +55,7 @@ export class CessionLegaleController extends CrudController<CessionLegale, Creat
       // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
       const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
         ...baseWhere,
-        [field]: Like(searchTerm),
+        [field]: ILike(searchTerm),
       }));
 
       options.where = searchConditions;

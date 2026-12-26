@@ -4,6 +4,7 @@ import { Sinistre } from './sinistre.entity';
 import { SinistreReglementDetail } from './sinistre-reglement-detail.entity';
 import { SinistreReglementQuittancePlacement } from './sinistre-reglement-quittance-placement.entity';
 import { SinistreReglementQuittance } from './sinistre-reglement-quittance.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Règlement d'un sinistre en parti ou en totalité
  Point de départ pour le règlement d'un sinistre
@@ -40,7 +41,11 @@ export class SinistreReglement extends BaseEntity {
   montant: number=0;
 
   // Annulation
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
   @Column({ name: 'sinistre_reglement_id_annule', nullable: true })

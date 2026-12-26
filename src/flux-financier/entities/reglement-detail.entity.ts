@@ -2,6 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../../common/entities/base.entity';
 import { Reglement } from './reglement.entity';
 import { NoteDebitCredit } from './note-debit-credit.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Ventilation d'un règlement sur une ou plusieurs notes de débit/crédit. */
 /**  
@@ -38,7 +39,11 @@ export class ReglementDetail extends BaseEntity {
   montant: number=0;
 
 
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isAnnule: boolean=false;
 
    @Column({ name: 'reglement_detail_id_annule', nullable: true })

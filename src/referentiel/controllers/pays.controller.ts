@@ -5,7 +5,7 @@ import { Pays } from '../entities/pays.entity';
 import { PaysService } from '../services/pays.service';
 import { CreatePaysDto } from '../dto/create-pays.dto';
 import { UpdatePaysDto } from '../dto/update-pays.dto';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions, ILike, Like } from 'typeorm';
 
 @ApiTags('Pays')
 @Controller('pays')
@@ -25,8 +25,7 @@ export class PaysController extends CrudController<Pays, CreatePaysDto, UpdatePa
         order: {}, 
       };
       
-      if( query.sortKey && query.sortDirection){
-          
+      if( query.sortKey && query.sortDirection){          
           options.order ={ [query.sortKey]: `${query.sortDirection}`}
       }else {
         options.order = baseSort
@@ -40,24 +39,21 @@ export class PaysController extends CrudController<Pays, CreatePaysDto, UpdatePa
       }
   
       // 4. Filtre de recherche globale (LIKE avec OR)
-      if (query.search) {
-        const searchTerm = `%${query.search}%`;
-        
-        // On génère un tableau de conditions : 
-        // [{ branche: {id: 3}, code: Like('%x%') }, { branche: {id: 3}, libelle: Like('%x%') }]
-        // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
+      if (query.search && this.SEARCHABLE_FIELDS.length > 0) {
+        const searchTerm = `%${query.search}%`; 
         const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
           ...baseWhere,
-          [field]: Like(searchTerm),
-        }));
-  
+          [field]: ILike(searchTerm),
+        }));  
         options.where = searchConditions;
       } else {
         // Pas de recherche textuelle, on applique seulement les filtres exacts
         options.where = baseWhere;
       }
   
-      console.log("options:", options);
+      console.log("pays baseWhere:",baseWhere)
+      console.log("pays options:",options)
+
       return options;
     }
 }

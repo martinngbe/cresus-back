@@ -9,7 +9,7 @@ import { Quittance } from '../entities/quittance.entity';
 import { CrudController } from 'src/common/crud/crud.controller';
 import { CreateQuittanceDto } from '../dto/create-quittance.dto';
 import { UpdateQuittanceDto } from '../dto/update-quittance.dto';
-import {  FindManyOptions, Like, Raw } from 'typeorm';
+import {  FindManyOptions, ILike, Like, Raw } from 'typeorm';
 import { Response } from 'express';
 import { PdfService } from 'src/pdf/pdf.service';
 import { QuittancePdfContextService } from '../services/quittance-pdf-context.service';
@@ -122,7 +122,7 @@ export class QuittanceController extends CrudController<Quittance, CreateQuittan
         const searchTerm = `%${query.search}%`;      
         const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
           ...baseWhere, // ✅ Préserve les filtres de relations (police, natureOffre)
-          [field]: Like(searchTerm),
+          [field]: ILike(searchTerm),
         }));
         options.where = searchConditions;
       } else {

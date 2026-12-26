@@ -5,6 +5,7 @@ import { CompteType } from '../../referentiel/entities/compte-type.entity';
 import { Quittance } from 'src/quittances/entities/quittance.entity';
 import { NoteDebitCredit } from './note-debit-credit.entity';
 import { CompteDetail } from './compte-detail.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Compte courant de traité (position d'un acteur sur un traité donné). 
  * Contient le solde CompteDetail. 
@@ -23,13 +24,21 @@ export class Compte extends BaseEntity {
   solde: number=0;
 
   
-  @Column({ name: 'is_en_notre_faveur', default: false })
+  @Column({ name: 'is_en_notre_faveur',     
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isEnNotreFaveur: boolean=false;
   
 
 
   // Annulation  
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
   @Column({ name: 'compte_id_annule', nullable: true })

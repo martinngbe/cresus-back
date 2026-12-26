@@ -29,59 +29,58 @@ export class SeriesService {
    * @param config  Résultat de buildSeriesConfig(...)
    * @param year    Année de rattachement (défaut : année courante)
    */
-  async getNextNumber(
-    config: SeriesConfig,
-    year: number = new Date().getFullYear(),
-  ): Promise<string> {
-    return this.txHost.withTransaction(async () => {
-      const tx = this.txHost.tx;
-      const repo = tx.getRepository(SeriesCounter);
+ 
+async getNextNumber(
+  config: SeriesConfig,
+  year: number = new Date().getFullYear(),
+): Promise<string> {
+  return this.txHost.withTransaction(async () => {
+    const tx = this.txHost.tx;
+    const repo = tx.getRepository(SeriesCounter);
 
-      // 1. Création à la volée de la série si elle n'existe pas (ex: 1er janvier)
-      //    orIgnore() => INSERT IGNORE : inoffensif si la ligne existe déjà.
-      await repo
-        .createQueryBuilder()
-        .insert()
-        .into(SeriesCounter)
-        .values({
-          seriesKey: config.seriesKey,
-          prefix: config.prefix,
-          paddingLength: config.paddingLength,
-          currentValue: 0,
-        })
-        .orIgnore()// orIgnore() => INSERT IGNORE : inoffensif si la ligne existe déjà.
-        .execute();
+    // 1. Création à la volée de la série si elle n'existe pas
+    //    upsert() utilise INSERT ... ON CONFLICT DO NOTHING au niveau SQL
+    //    → ne corrompt pas la transaction PostgreSQL
+    await repo.upsert(
+      {
+        seriesKey: config.seriesKey,
+        prefix: config.prefix,
+        paddingLength: config.paddingLength,
+        currentValue: 0,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      ['seriesKey'] // conflict target (colonne sur laquelle vérifier le doublon)
+    );
 
-      // 2. Lecture avec verrou exclusif (SELECT ... FOR UPDATE)
-      const counter = await repo.findOne({
-        where: { seriesKey: config.seriesKey },
-        lock: { mode: 'pessimistic_write' },
-      });
-
-      if (!counter) {
-        throw new InternalServerErrorException(
-          `Impossible d'initialiser la série ${config.seriesKey}`,
-        );
-      }
-
-      // 3. Incrémentation (BIGINT => string côté driver, on cast)
-      const nextValue = Number(counter.currentValue) + 1;
-
-      await repo.update(
-        { seriesKey: config.seriesKey },
-        { currentValue: nextValue },
-      );
-
-      // 4. Formatage : PAF-26-00001
-      const shortYear = String(year).slice(-2);
-      const padded = String(nextValue).padStart(counter.paddingLength, '0');
-      const numero = `${counter.prefix}-${shortYear}-${padded}`;
-
-      this.logger.debug(`Série ${config.seriesKey} → ${numero}`);
-      return numero;
+    // 2. Lecture avec verrou exclusif (SELECT ... FOR UPDATE)
+    const counter = await repo.findOne({
+      where: { seriesKey: config.seriesKey },
+      lock: { mode: 'pessimistic_write' },
     });
-  }
 
+    if (!counter) {
+      throw new InternalServerErrorException(
+        `Impossible d'initialiser la série ${config.seriesKey}`,
+      );
+    }
+
+    // 3. Incrémentation (BIGINT => string côté driver, on cast)
+    const nextValue = Number(counter.currentValue) + 1;
+    await repo.update(
+      { seriesKey: config.seriesKey },
+      { currentValue: nextValue },
+    );
+
+    // 4. Formatage : PAF-26-00001
+    const shortYear = String(year).slice(-2);
+    const padded = String(nextValue).padStart(counter.paddingLength, '0');
+    const numero = `${counter.prefix}-${shortYear}-${padded}`;
+    this.logger.debug(`Série ${config.seriesKey} → ${numero}`);
+
+    return numero;
+  });
+}
   /**
    * Raccourci : build + génération en un appel.
    */

@@ -2,6 +2,7 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../../common/entities/base.entity';
 import { SinistreReglement } from './sinistre-reglement.entity';
 import { SinistreEvaluation } from './sinistre-evaluation.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Ventilation d'un règlement de sinistre sur les évaluations. */
 @Entity('sinistre_reglement_detail')
@@ -33,7 +34,11 @@ export class SinistreReglementDetail extends BaseEntity {
 
 
   // Annulation
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
   @Column({ name: 'sinistre_reglement_detail_id_annule', nullable: true })

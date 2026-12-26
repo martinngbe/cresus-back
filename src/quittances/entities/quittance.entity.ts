@@ -18,6 +18,7 @@ import { Bordereau } from 'src/flux-financier/entities/bordereau.entity';
 import { Compte } from 'src/flux-financier/entities/compte.entity';
 import { EcheancePmd } from 'src/flux-financier/entities/echeance-pmd.entity';
 import { QuittanceTranche } from './quittance-tranche.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 
 @Entity('quittance')
@@ -226,7 +227,11 @@ export class Quittance extends BaseEntity {
   aliment: Decimal = new Decimal(0);
 
 
-  @Column({ name: 'is_annule', type: 'boolean', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    })
   isAnnule!: boolean;
 
   @Column({ name: 'quittance_id_annule', nullable:true})

@@ -6,6 +6,7 @@ import { NoteDebitCredit } from './note-debit-credit.entity';
 import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
 import { Devise } from 'src/referentiel/entities/devise.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Bordereau de primes ou de sinistres (FAC), manuel ou généré. 
  *  Dans la zonz CIMA, l'habitude opérationnelle rattache systématiquement
@@ -75,10 +76,20 @@ export class Bordereau extends BaseEntity {
   primeAcceptee: Decimal = new Decimal(0);
 
 
-  @Column({ name: 'is_manuel', default: false })
+  @Column({ name: 'is_manuel', 
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()  
+     })
   isManuel: boolean=false;
 
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',
+     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    
+    })
   isAnnule: boolean=false;
 
   @Column({ name: 'bordereau_id_annule', nullable: true })

@@ -6,7 +6,7 @@ import { Devise } from '../entities/devise.entity';
 import { DeviseService } from '../services/devise.service';
 import { CreateDeviseDto } from '../dto/create-devise.dto';
 import { UpdateDeviseDto } from '../dto/update-devise.dto';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions, ILike, Like } from 'typeorm';
 
 @ApiTags('Devise')
 @Controller('devise')
@@ -44,7 +44,7 @@ export class DeviseController extends CrudController<Devise, CreateDeviseDto, Up
       // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
       const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
         ...baseWhere,
-        [field]: Like(searchTerm),
+        [field]: ILike(searchTerm),
       }));
 
       options.where = searchConditions;

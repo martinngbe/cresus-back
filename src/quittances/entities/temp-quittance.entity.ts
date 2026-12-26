@@ -13,6 +13,7 @@ import { ObjetAssure } from './objet-assure.entity';
 import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
 import { TempPolice } from 'src/polices/entities/temp-police.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 
 @Entity('temp_quittance')
@@ -221,7 +222,11 @@ export class TempQuittance extends BaseEntity {
    aliment: Decimal = new Decimal(0);
  
  
-   @Column({ name: 'is_annule', type: 'boolean', default: false })
+   @Column({ name: 'is_annule',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    })
    isAnnule!: boolean;
  
    @Column({ name: 'quittance_id_annule', nullable:true})

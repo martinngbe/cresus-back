@@ -57,7 +57,7 @@ async function bootstrap() {
   app.useGlobalGuards(new JwtAuthGuard(reflector, app.get(ClsService)));
 
   const config = new DocumentBuilder()
-    .setTitle('Réassurance Back API')
+    .setTitle('Crésuq Back API')
     .setDescription(
       "API de gestion de la réassurance : référentiel, acteurs, polices, quittances d'acceptation/cession, flux financiers et sinistres.",
     )
@@ -79,9 +79,10 @@ async function bootstrap() {
   }
 
   const port = process.env.PORT || 3000;
-  await app.listen(port);
+  // ✅ APRÈS — bind explicite sur toutes les interfaces IPv4
+  await app.listen(port , '0.0.0.0');
 
-  console.log(`reassurance-back démarré sur http://reass.local:${port} (docs: /docs)`);
+  console.log(`cresus-back démarré sur http://cresus.local:${port} (docs: /docs)`);
   console.log(`🚀 Application running on port ${port}`);
   console.log(`🔐 Toutes les routes sont protégées sauf celles marquées @Public()`);
 }

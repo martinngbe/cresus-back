@@ -7,6 +7,7 @@ import { NoteDebitCredit } from './note-debit-credit.entity';
 import { TempCompteDetail } from './temp-compte-detail.entity';
 import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /** Compte courant de traité (position d'un acteur sur un traité donné). 
  * Contient le solde CompteDetail. 
@@ -28,12 +29,20 @@ export class TempCompte extends BaseEntity {
   solde: Decimal = new Decimal(0);
 
   
-  @Column({ name: 'is_en_notre_faveur', default: false })
+  @Column({ name: 'is_en_notre_faveur',     
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isEnNotreFaveur: boolean=false;
 
 
   // Annulation  
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isAnnule: boolean=false;
 
   @Column({ name: 'compte_id_annule', nullable: true })

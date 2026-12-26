@@ -6,6 +6,7 @@ import { Quittance } from 'src/quittances/entities/quittance.entity';
 import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
 import { Devise } from 'src/referentiel/entities/devise.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 
 /** Échéance de prime à terme (traités non proportionnels). */
@@ -33,7 +34,11 @@ export class EcheancePmd extends BaseEntity {
   prime: Decimal = new Decimal(0);
 
 
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isAnnule: boolean=false;
 
   @Column({ name: 'echeance_pmd_id_annule', nullable: true })

@@ -3,7 +3,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { FindManyOptions, Like } from 'typeorm';
+import { FindManyOptions, ILike, Like } from 'typeorm';
 import { CrudController } from 'src/common/crud/crud.controller';
 import { RolesGuard } from 'src/auth/guards/roles.guard';
 import { CompteRubriqueService } from '../services/compte-rubrique.service';
@@ -53,7 +53,7 @@ export class CompteRubriqueController extends CrudController<CompteRubrique, Cre
         // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
         const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
           ...baseWhere,
-          [field]: Like(searchTerm),
+          [field]: ILike(searchTerm),
         }));
   
         options.where = searchConditions;

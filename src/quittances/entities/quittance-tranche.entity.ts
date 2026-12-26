@@ -4,6 +4,7 @@ import { Quittance } from './quittance.entity';
 import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
 import { QuittancePlacement } from './quittance-placement.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /**
  * Tranche de repartition des primes * 
@@ -46,7 +47,11 @@ export class QuittanceTranche extends BaseEntity {
   taxeSurCommission: Decimal = new Decimal(0);
 
 
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    })
   isAnnule: boolean=false;
 
   @Column({ name: 'quittance_tranche_id_annule', nullable: true })

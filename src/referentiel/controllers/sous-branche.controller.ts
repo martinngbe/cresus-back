@@ -5,7 +5,7 @@ import { SousBranche } from '../entities/sous-branche.entity';
 import { SousBrancheService } from '../services/sous-branche.service';
 import { CreateSousBrancheDto } from '../dto/create-sous-branche.dto';
 import { UpdateSousBrancheDto } from '../dto/update-sous-branche.dto';
-import { FindManyOptions, Like } from 'typeorm'; // <-- 1. Importer 'Like'
+import { FindManyOptions, ILike, Like } from 'typeorm'; // <-- 1. Importer 'Like'
 
 @ApiTags('SousBranche')
 @Controller('sous-branche')
@@ -56,7 +56,7 @@ export class SousBrancheController extends CrudController<SousBranche, CreateSou
         // TypeORM interprétera ce tableau comme : (branche=3 AND code LIKE '%x%') OR (branche=3 AND libelle LIKE '%x%')
         const searchConditions = this.SEARCHABLE_FIELDS.map(field => ({
           ...baseWhere,
-          [field]: Like(searchTerm),
+          [field]: ILike(searchTerm),
         }));
   
         options.where = searchConditions;

@@ -6,6 +6,7 @@ import { Contact } from './contact.entity';
 import { Sinistre } from 'src/sinistres/entities/sinistre.entity';
 import { SinistreActeur } from 'src/sinistres/entities/sinistre-acteur.entity';
 import { CessionLegale } from 'src/referentiel/entities/cession-legale.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /**
  * Toute partie prenante du système : cédante, courtier, réassureur...
@@ -36,20 +37,36 @@ export class Acteur extends BaseEntity {
   @Column({nullable:true})
   siteweb!: string;
 
-  @Column({nullable:true})
+  @Column({ name: 'coordonnees_bancaire', nullable:true})
   coordonneesBancaire!: string;
 
 
-  @Column({ name: 'is_courtier', default: false })
+  @Column({ name: 'is_courtier',     
+        type: 'smallint', 
+        default: 0,
+        transformer: new SmallIntBooleanTransformer()
+       })
   isCourtier: Boolean=false;
 
-  @Column({ name: 'is_compagnie_assurance', default: false })
+  @Column({ name: 'is_compagnie_assurance',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isCompagnieAssurance: Boolean=false;
 
-  @Column({ name: 'is_reassureur', default: false })
+  @Column({ name: 'is_reassureur',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isReassureur: Boolean=false;
 
-  @Column({ name: 'is_nous', default: false })
+  @Column({ name: 'is_nous',     
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+     })
   isNous: Boolean=false;
 
   @ManyToOne(() => Pays, { nullable: true  , eager:true})

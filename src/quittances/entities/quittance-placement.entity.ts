@@ -11,6 +11,7 @@ import Decimal from 'decimal.js';
 import { DecimalTransformer } from 'src/common/transformers/decimal.transformer';
 import { NaturePlacement } from 'src/referentiel/entities/nature-placement.entity';
 import { QuittanceTranche } from './quittance-tranche.entity';
+import { SmallIntBooleanTransformer } from 'src/common/transformers/smallint-boolean.transformer';
 
 /**
  * Rétroplacement d'une quittance vers un autre réassureur ("autres
@@ -64,7 +65,11 @@ export class QuittancePlacement extends BaseEntity {
   taxeSurCommission: Decimal = new Decimal(0);
 
 
-  @Column({ name: 'is_annule', default: false })
+  @Column({ name: 'is_annule',      
+      type: 'smallint', 
+      default: 0,
+      transformer: new SmallIntBooleanTransformer()
+    })
   isAnnule: boolean=false;
 
   @Column({ name: 'quittance_placement_id_annule', nullable: true })
