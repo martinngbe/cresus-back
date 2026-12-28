@@ -53,8 +53,8 @@ export class TempQuittance extends BaseEntity {
    dateEcheance?: Date;
  
    // Nombre de jours avant l'échéance pour l'envoi de mail
-   @Column({ name: 'avis_echeance', type: 'int' })
-   avisEcheance: Decimal = new Decimal(0);
+   @Column({ name: 'avis_echeance', type: 'int' , default: 0 })
+   avisEcheance: number =0;
  
    // Capitaux souscrits
    @Column({ name: 'capitaux',  type: 'decimal', precision: 18, scale: 4, default: 0, transformer: new DecimalTransformer() })
@@ -227,7 +227,7 @@ export class TempQuittance extends BaseEntity {
       default: 0,
       transformer: new SmallIntBooleanTransformer()
     })
-   isAnnule!: boolean;
+   isAnnule: boolean = false;
  
    @Column({ name: 'quittance_id_annule', nullable:true})
    quittanceIdAnnule!: number

@@ -135,7 +135,7 @@ export class CreateTempQuittanceDto {
 
   @IsBoolean()
   @IsOptional()
-  isAnnule?: boolean;
+  isAnnule: boolean=false;
 
   @IsInt()
   @IsOptional()

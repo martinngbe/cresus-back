@@ -6,6 +6,7 @@ import { UpdatePoliceDto } from '../dto/update-police.dto';
 import { Police } from '../entities/police.entity';
 import { FindManyOptions, ILike, IsNull, Like } from 'typeorm';
 import { PoliceService } from '../services/police.service';
+import { ECRAN_FACULTATIVE, ECRAN_TRAITE } from 'src/common/interfaces/response.interface';
 
 @ApiTags('Police')
 @Controller('police')
@@ -36,11 +37,7 @@ export class PoliceController extends CrudController<Police, CreatePoliceDto, Up
 
             //  Filtres exacts (AND)
             const baseWhere: any = {};
-              // 2. Gestion du filtre assureId (null ou valeur spécifique)
-            // if ( !query.assureId || query.assureId === 'null' || query.assureId === null) {
-            //   // Filtre pour récupérer les polices SANS assure
-            //   baseWhere.assure = IsNull(); 
-              
+           
             // } else 
             if (query.assureId) {
               // Filtre pour un assure spécifique
@@ -56,10 +53,14 @@ export class PoliceController extends CrudController<Police, CreatePoliceDto, Up
             if (query.isCession ) {
               baseWhere.isCession = query.isCession==='true';
             }  
-            if (query.isFac ) {
-              baseWhere.isFac = query.isFac==='true';
+            // Filtre Police FAC
+            if (query.ecran && query.ecran == ECRAN_FACULTATIVE ) {
+              baseWhere.isFac = true;
             } 
-
+            // Filtre Police NON FAC => TRAITE
+            if (query.ecran && query.ecran == ECRAN_TRAITE ) {
+              baseWhere.isFac = false;
+            }
 
                   // 5. Filtre de recherche globale (LIKE avec OR)
             if (query.search && this.SEARCHABLE_FIELDS.length > 0) {

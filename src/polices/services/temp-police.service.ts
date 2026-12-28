@@ -99,11 +99,13 @@ export class TempPoliceService extends CrudService<TempPolice> {
     //    isCession/isFac -> { operation: A|C, mode: F|T }
     const serieContext = buildContextFromFlags(tp.isCession, tp.isFac);
 
+    console.log('>>>>  serieContext:', serieContext)
     // 3. ✅ Numéro de Police : PAF-26-00001 / PAT / PCF / PCT
     const numeroPolice = await this.seriesService.nextNumero(
       EntityType.POLICE,
       serieContext,
     );
+    console.log('>>>>  numeroPolice:', numeroPolice)
 
 
     // 2. TempPolice -> Police

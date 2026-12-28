@@ -1,6 +1,9 @@
 {{#> layouts/document}}
   {{> quittance/header quittance=quittance}}
   <main class="content">
+    {{> quittance/police quittance=quittance isFacultative=isFacultative}}
+    {{> quittance/emission quittance=quittance}}
+
     <div class="paysage-section">
       <h2 class="section-title">Flux financier — Tranches</h2>
       {{> quittance/flux/tranches quittance=quittance totalPrimeTranche=totalPrimeTranche totalPrimeCedee=totalPrimeCedee totalPrimeNette=totalPrimeNette}}

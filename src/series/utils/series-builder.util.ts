@@ -22,6 +22,9 @@ export function buildSeriesConfig(
   // CAS 1 : L'ASSURÉ (dépend du pays)
   // Format : BF-26-0001
   // ========================================
+  console.log('>>> export function buildSeriesConfig')
+  console.log('entityType:',entityType)
+  console.log('context:',context)
   if (entityType === EntityType.ASSURE) {
     if (!context.paysCode) {
       throw new Error('Le code pays est requis pour un assuré');

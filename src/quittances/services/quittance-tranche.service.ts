@@ -94,7 +94,7 @@ async create(dto: CreateQuittanceTrancheDto): Promise<QuittanceTranche> {
       .select('SUM(qt.primeTranche)', 'cumul')
       .where('qt.quittanceId = :quittanceId', { quittanceId })
       // 👇 Décommentez la ligne suivante si vous souhaitez exclure les tranches annulées du cumul
-      .andWhere('qt.isAnnule = :isAnnule', { isAnnule: false }) 
+      .andWhere('qt.isAnnule = :isAnnule', { isAnnule: 0 }) 
       .getRawOne();
 
     // Le résultat brut de SUM() (string ou number) est converti en Decimal

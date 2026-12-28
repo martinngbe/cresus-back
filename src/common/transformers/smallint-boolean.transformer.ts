@@ -9,8 +9,10 @@ export class SmallIntBooleanTransformer implements ValueTransformer {
   }
 
   // Mémoire → base (boolean → number)
-  to(value: boolean | null): number | null {
-    if (value === null || value === undefined) return null;
-    return value ? 1 : 0;
+  to(value?: boolean | null): number | null | undefined {
+      // if (value === null || value === undefined) return null;
+      if (value === undefined) return undefined; // TypeORM utilise DEFAULT
+      if (value === null) return null;
+      return value ? 1 : 0;
   }
 }

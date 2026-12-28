@@ -63,8 +63,4 @@ CreateQuittanceTrancheDto, UpdateQuittanceTrancheDto> {
       return this.quittanceTrancheService.getCumulPrimeTrancheByQuittanceId(quittanceId);
     }
 
-
-
-   
-
 }
