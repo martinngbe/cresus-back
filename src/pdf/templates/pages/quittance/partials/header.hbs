@@ -1,15 +1,31 @@
-<div class="quittance-header">
-  <div>
-    <h1 class="quittance-number">QUITTANCE N° {{quittance.numero}}</h1>
-    <p>{{quittance.mouvement.libelle}}</p>
-  </div>
-  <div class="quittance-badges">
-    {{#if quittance.isAnnule}}
-      <span class="badge-status badge-annulee majuscules">Annulée</span>
-    {{else}}
-      <span class="badge-status badge-active">Active</span>
-    {{/if}}
-    <span class="badge-status">{{quittance.devise.code}}</span>
-    <span class="badge-status">Cours : {{quittance.coursDevise}}</span>
-  </div>
-</div>
+<style>
+  .gen-entete { width: 100%; border-collapse: collapse; border-bottom: 2px solid #1f3a5f; margin-bottom: 6px; }
+  .gen-entete td { padding: 0 0 5px; vertical-align: bottom; }
+  .gen-entete h1 { display: inline; margin: 0; font-size: 14pt; color: #1f3a5f; }
+  .gen-entete .mvt { margin-left: 10px; font-size: 8.5pt; color: #6b7785; text-transform: uppercase; }
+  .gen-entete .droite { text-align: right; width: 40%; }
+  .gen-puce { display: inline-block; margin-left: 4px; padding: 1px 7px; border: 1px solid #cfd7e2; border-radius: 8px; font-size: 7.5pt; font-weight: bold; color: #1f3a5f; background: #f6f8fb; text-transform: uppercase; }
+  .gen-puce.ok { color: #17663a; background: #e6f4ec; border-color: #b7dec7; }
+  .gen-puce.ko { color: #9b1c1c; background: #fdecec; border-color: #f3bcbc; }
+
+  .gen-bloc { margin-bottom: 6px; page-break-inside: avoid; }
+  .gen-titre { background: #1f3a5f; color: #fff; padding: 3px 8px; font-size: 8.5pt; font-weight: bold; text-transform: uppercase; }
+  .gen-titre .gen-puce { float: right; font-size: 6.5pt; padding: 0 6px; }
+  .gen-grille { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .gen-grille td { width: 25%; padding: 3px 8px; vertical-align: top; border: 1px solid #e6eaf0; font-size: 8.5pt; font-weight: bold; color: #1f2937; }
+  .gen-grille span { display: block; font-size: 6.5pt; font-weight: normal; color: #6b7785; text-transform: uppercase; }
+</style>
+
+<table class="gen-entete">
+  <tr>
+    <td>
+      <h1>QUITTANCE N° {{quittance.numero}}</h1>
+      <span class="mvt">{{quittance.mouvement.libelle}}</span>
+    </td>
+    <td class="droite">
+      {{#if quittance.isAnnule}}<span class="gen-puce ko">Annulée</span>{{else}}<span class="gen-puce ok">Active</span>{{/if}}
+      <span class="gen-puce">{{quittance.devise.code}}</span>
+      {{#if @root.isMultiCurrency}}<span class="gen-puce">Cours : {{quittance.coursDevise}}</span>{{/if}}
+    </td>
+  </tr>
+</table>

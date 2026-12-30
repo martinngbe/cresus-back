@@ -1,0 +1,34 @@
+{{#if quittance.bordereaux.length}}
+  <p class="tranche-subtitle"> — {{quittance.bordereaux.length}} BORDEREAU(X)</p>
+  <table class="data-table bordereaux-table">
+    <thead>
+      <tr>        
+        <th >N°Bordereau</th>
+        <th>N°Référence</th>
+        <th >Prime Brute</th>
+        <th >Taux Cédante</th>
+        <th >Taux Accepté</th>
+        <th >Taux Cie</th>
+        <th >Prime Cédée</th>
+        <th >Prime Acceptée</th>
+        <th >Prime Nette</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each quittance.bordereaux}}
+        <tr>
+         <td>{{this.numero}}</td>
+          <td>{{this.reference}}</td>
+          <td class="amount">{{this.primeBrute.local}}</td>
+          <td class="amount">{{this.tauxCedante}}</td>
+          <td class="amount">{{this.tauxAccepte}}</td>
+          <td class="amount">{{this.tauxCommission}}</td>
+          <td class="amount">{{this.primeCedee.local}}</td>
+          <td class="amount">{{this.primeAcceptee.local}}</td>
+          <td class="amount">{{this.primeNette.local}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+   
+  </table>
+{{/if}}

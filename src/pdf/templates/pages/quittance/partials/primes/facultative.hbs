@@ -1,19 +1,68 @@
-<table class="tableau-taux-prime-fac">
-  <tr>
-    <td class="colonne-50">
-      <table class="sous-tableau">
-        <tr><td class="label">Prime Brute</td><td class="valeur">{{quittance.primeBrute}}</td></tr>
-        <tr><td class="label">Prime Cédée</td><td class="valeur">{{quittance.primeCedee}}</td></tr>
-        <tr><td class="label">Commission</td><td class="valeur">{{quittance.commissionFixe}}</td></tr>
-        <tr><td class="label">Prime Nette</td><td class="valeur">{{quittance.primeNette}}</td></tr>
-      </table>
-    </td>
-    <td class="colonne-50 colonne-droite">
-      <table class="sous-tableau">
-        <tr><td class="label">Taux Cédante</td><td class="valeur">{{quittance.tauxCedante}}</td></tr>
-        <tr><td class="label">Taux acceptée</td><td class="valeur">{{quittance.tauxAccepte}}</td></tr>
-        <tr><td class="label">Taux Cie</td><td class="valeur">{{quittance.tauxCommission}}</td></tr>
-      </table>
-    </td>
-  </tr>
-</table>
+<style>
+  .fac-primes table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+  /* Bandeau des taux */
+  .fac-primes .taux { border-spacing: 6px 0; border-collapse: separate; margin: 0 -6px 10px; width: calc(100% + 12px); }
+  .fac-primes .taux td { border: 1px solid #dde3ea; border-radius: 6px; background: #f6f8fb; padding: 6px 10px; text-align: center; }
+  .fac-primes .taux span { display: block; font-size: 7.5pt; color: #6b7785; text-transform: uppercase; }
+  .fac-primes .taux strong { font-size: 12pt; color: #1f3a5f; }
+
+  /* Tableau des montants */
+  .fac-primes .montants th { background: #1f3a5f; color: #fff; font-size: 8pt; padding: 6px 10px; text-align: right; }
+  .fac-primes .montants th.libelle { text-align: left; width: 34%; }
+  .fac-primes .montants td { padding: 6px 10px; border-bottom: 1px solid #e6eaf0; text-align: right; white-space: nowrap; }
+  .fac-primes .montants td.libelle { text-align: left; color: #4a5565; }
+  .fac-primes .montants tr:nth-child(even) td { background: #f8fafc; }
+  .fac-primes .montants tr.total td { background: #e8eef7; border-top: 2px solid #1f3a5f; border-bottom: none; font-weight: bold; font-size: 10.5pt; color: #1f3a5f; }
+  .fac-primes .cours { margin: 4px 0 0; font-size: 7.5pt; font-style: italic; color: #6b7785; text-align: right; }
+</style>
+
+<div class="fac-primes">
+  <table class="taux">
+    <tr>
+      <td><span>Taux Cédante</span><strong>{{quittance.tauxCedante}} %</strong></td>
+      <td><span>Taux Accepté</span><strong>{{quittance.tauxAccepte}} %</strong></td>
+      <td><span>Taux Cie</span><strong>{{quittance.tauxCommission}} %</strong></td>
+    </tr>
+  </table>
+
+  <table class="montants">
+    <thead>
+      <tr>
+        <th class="libelle">Libellé</th>
+        {{#if @root.isMultiCurrency}}
+          <th>Montant ({{quittance.devise.code}})</th>
+          <th>Contre-valeur (XOF)</th>
+        {{else}}
+          <th>Montant</th>
+        {{/if}}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="libelle">Prime Brute</td>
+        {{#if @root.isMultiCurrency}}<td>{{quittance.primeBrute.original}}</td>{{/if}}
+        <td>{{quittance.primeBrute.local}}</td>
+      </tr>
+      <tr>
+        <td class="libelle">Prime Cédée</td>
+        {{#if @root.isMultiCurrency}}<td>{{quittance.primeCedee.original}}</td>{{/if}}
+        <td>{{quittance.primeCedee.local}}</td>
+      </tr>
+      <tr>
+        <td class="libelle">Commission</td>
+        {{#if @root.isMultiCurrency}}<td>{{quittance.commissionFixe.original}}</td>{{/if}}
+        <td>{{quittance.commissionFixe.local}}</td>
+      </tr>
+      <tr class="total">
+        <td class="libelle">Prime Nette</td>
+        {{#if @root.isMultiCurrency}}<td>{{quittance.primeNette.original}}</td>{{/if}}
+        <td>{{quittance.primeNette.local}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  {{#if @root.isMultiCurrency}}
+    <p class="cours">Cours appliqué : 1 {{quittance.devise.code}} = {{quittance.coursDevise}} XOF</p>
+  {{/if}}
+</div>

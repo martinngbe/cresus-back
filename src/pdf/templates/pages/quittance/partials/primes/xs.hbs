@@ -1,6 +1,43 @@
-<table class="info-grid">
-  <tr>
-    <th>Estimation Prime</th><td class="amount">{{quittance.estimationPrime}}</td>
-    <th></th><td class="amount"></td>
-  </tr>
-</table>
+<style>
+  .xs-primes table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+ 
+  /* Tableau des montants */
+  .xs-primes .montants th { background: #1f3a5f; color: #fff; font-size: 8pt; padding: 6px 10px; text-align: right; }
+  .xs-primes .montants th.libelle { text-align: left; width: 34%; }
+  .xs-primes .montants td { padding: 6px 10px; border-bottom: 1px solid #e6eaf0; text-align: right; white-space: nowrap; }
+  .xs-primes .montants td.libelle { text-align: left; color: #4a5565; }
+  .xs-primes .montants tr:nth-child(even) td { background: #f8fafc; }
+  .xs-primes .montants tr.total td { background: #e8eef7; border-top: 2px solid #1f3a5f; border-bottom: none; font-weight: bold; font-size: 10.5pt; color: #1f3a5f; }
+  .xs-primes .cours { margin: 4px 0 0; font-size: 7.5pt; font-style: italic; color: #6b7785; text-align: right; }
+</style>
+
+<div class="xs-primes">
+ 
+
+  <table class="montants">
+    <thead>
+      <tr>
+        <th class="libelle">Libellé</th>
+        {{#if @root.isMultiCurrency}}
+          <th>Montant ({{quittance.devise.code}})</th>
+          <th>Contre-valeur (XOF)</th>
+        {{else}}
+          <th>Montant</th>
+        {{/if}}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="libelle">Estimation Prime</td>
+        {{#if @root.isMultiCurrency}}<td>{{quittance.estimationPrime.original}}</td>{{/if}}
+        <td>{{quittance.estimationPrime.local}}</td>
+      </tr>
+   
+    </tbody>
+  </table>
+
+  {{#if @root.isMultiCurrency}}
+    <p class="cours">Cours appliqué : 1 {{quittance.devise.code}} = {{quittance.coursDevise}} XOF</p>
+  {{/if}}
+</div>

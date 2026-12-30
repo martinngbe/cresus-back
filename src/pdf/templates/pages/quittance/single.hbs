@@ -18,8 +18,9 @@
     </section>
 
     <div class="paysage-section">
-      <h2 class="section-title">Flux financier</h2>
+         <h2 class="section-title">Flux financier</h2>
         {{#if isXs}}
+             
                 {{> quittance/flux/tranches 
                   quittance=quittance 
                   totalPrimeTranche=totalPrimeTranche 
@@ -32,8 +33,14 @@
                   totalPrimeEcheancePmd=totalPrimeEcheancePmd
                 }}
         {{/if}}
+        {{#if isFac}}             
+                {{> quittance/flux/bordereaux 
+                  quittance=quittance
+                }} 
+        {{/if}}
+        {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
     </div>
 
-    {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
+    
   </main>
 {{/layouts/document}}

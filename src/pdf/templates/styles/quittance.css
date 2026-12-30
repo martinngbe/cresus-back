@@ -95,6 +95,9 @@
   font-weight: bold;
   letter-spacing: 0.5px;
 }
+.text-right {
+  text-align: right;
+}
 
 /* Tables de données */
 .data-table th {
@@ -121,6 +124,18 @@
 .placements-table th:nth-child(6), .placements-table td:nth-child(6) { width: 8%; }
 .placements-table th:nth-child(7), .placements-table td:nth-child(7) { width: 12%; }
 .placements-table th:nth-child(8), .placements-table td:nth-child(8) { width: 12%; }
+
+/* Largeurs colonnes : Bordereaux */
+.bordereaux-table th:nth-child(1), .bordereaux-table td:nth-child(1) { width: 10%; }
+.bordereaux-table th:nth-child(2), .bordereaux-table td:nth-child(2) { width: 10%; }
+.bordereaux-table th:nth-child(3), .bordereaux-table td:nth-child(3) { width: 12%; }
+.bordereaux-table th:nth-child(4), .bordereaux-table td:nth-child(4) { width: 8%; }
+.bordereaux-table th:nth-child(5), .bordereaux-table td:nth-child(5) { width: 8%; }
+.bordereaux-table th:nth-child(6), .bordereaux-table td:nth-child(6) { width: 8%; }
+.bordereaux-table th:nth-child(7), .bordereaux-table td:nth-child(7) { width: 12%; }
+.bordereaux-table th:nth-child(8), .bordereaux-table td:nth-child(8) { width: 12%; }
+.bordereaux-table th:nth-child(9), .bordereaux-table td:nth-child(9) { width: 12%; }
+.bordereaux-table th:nth-child(n+3) {text-align: right;}
 
 /* Largeurs colonnes : Tranches */
 .tranches-table th:nth-child(1), .tranches-table td:nth-child(1) { width: 5%; text-align: center; }

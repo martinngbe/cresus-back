@@ -1,24 +1,44 @@
+<style>
+  .flux-titre { margin: 0 0 6px; font-size: 8pt; font-weight: bold; color: #6b7785; text-align: right; }
+  .flux { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .flux th { background: #1f3a5f; color: #fff; padding: 5px 6px; text-align: right; border: 1px solid #35527a; }
+  .flux th.gauche, .flux td.gauche { text-align: left; }
+  .flux td { padding: 5px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6eaf0; }
+  .flux tbody tr { page-break-inside: avoid; }
+  .flux tbody tr:nth-child(even) td { background: #f8fafc; }
+  .flux tfoot { display: table-row-group; }
+  .flux tfoot td { background: #e8eef7; border-top: 2px solid #1f3a5f; font-weight: bold; color: #1f3a5f; }
+  .flux .net { font-weight: bold; color: #1f3a5f; }
+  .flux small { display: block; font-size: 7pt; font-weight: normal; color: #6b7785; }
+  .flux-vide { font-style: italic; color: #6b7785; }
+  .flux-tranche { margin-bottom: 14px; }
+  .flux-entete { border: 1px solid #dde3ea; border-left: 4px solid #1f3a5f; background: #f6f8fb; padding: 6px 10px; margin-bottom: 6px; font-size: 8pt; }
+  .flux-entete h3 { margin: 0 0 3px; font-size: 10pt; color: #1f3a5f; }
+  .flux-entete span { display: inline-block; margin-right: 14px; color: #6b7785; }
+  .flux-entete strong { color: #1f3a5f; }
+</style>
+
 {{#if quittance.echeancesPmd.length}}
-  <div class="tranche-bloc">
+  <div class="flux-tranche">
     <h2 class="section-title">Echéance PMD — {{quittance.echeancesPmd.length}} ligne(s)</h2>
-    <table class="data-table echeancesPmd-table">
+    <table class="flux">
       <thead>
-        <tr><th>N°</th><th>Période</th><th>Date échéance</th><th style="text-align:right;">Prime</th></tr>
+        <tr><th class="gauche">N°</th><th class="gauche">Période</th><th class="gauche">Date échéance</th><th>Prime</th></tr>
       </thead>
       <tbody>
         {{#each quittance.echeancesPmd}}
           <tr>
-            <td class="strong">{{this.numeroTranche}}</td>
-            <td>{{this.periode}}</td>
-            <td class="strong">{{this.dateEcheance}}</td>
-            <td class="amount">{{this.prime}}</td>
+            <td class="gauche">{{this.numeroTranche}}</td>
+            <td class="gauche">{{this.periode}}</td>
+            <td class="gauche">{{this.dateEcheance}}</td>
+            <td>{{this.prime.local}}{{#if @root.isMultiCurrency}}<small>{{this.prime.original}}</small>{{/if}}</td>
           </tr>
         {{/each}}
       </tbody>
       <tfoot>
         <tr class="table-total">
-          <td colspan="3" style="text-align:right;">Sous-total</td>
-          <td class="amount">{{totalPrimeEcheancePmd}}</td>
+          <td colspan="3">Sous-total</td>
+          <td>{{totalPrimeEcheancePmd.local}}{{#if @root.isMultiCurrency}}<small>{{totalPrimeEcheancePmd.original}}</small>{{/if}}</td>
         </tr>
       </tfoot>
     </table>

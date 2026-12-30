@@ -1,35 +1,61 @@
+<style>
+  .flux-titre { margin: 0 0 6px; font-size: 8pt; font-weight: bold; color: #6b7785; text-align: right; }
+  .flux { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .flux th { background: #1f3a5f; color: #fff; padding: 5px 6px; text-align: right; border: 1px solid #35527a; }
+  .flux th.gauche, .flux td.gauche { text-align: left; }
+  .flux td { padding: 5px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6eaf0; }
+  .flux tbody tr { page-break-inside: avoid; }
+  .flux tbody tr:nth-child(even) td { background: #f8fafc; }
+  .flux tfoot { display: table-row-group; }
+  .flux tfoot td { background: #e8eef7; border-top: 2px solid #1f3a5f; font-weight: bold; color: #1f3a5f; }
+  .flux .net { font-weight: bold; color: #1f3a5f; }
+  .flux small { display: block; font-size: 7pt; font-weight: normal; color: #6b7785; }
+  .flux-vide { font-style: italic; color: #6b7785; }
+  .flux-tranche { margin-bottom: 14px; }
+  .flux-entete { border: 1px solid #dde3ea; border-left: 4px solid #1f3a5f; background: #f6f8fb; padding: 6px 10px; margin-bottom: 6px; font-size: 8pt; }
+  .flux-entete h3 { margin: 0 0 3px; font-size: 10pt; color: #1f3a5f; }
+  .flux-entete span { display: inline-block; margin-right: 14px; color: #6b7785; }
+  .flux-entete strong { color: #1f3a5f; }
+</style>
+
 {{#if quittance.quittancePlacements.length}}
-  <p class="tranche-subtitle">Vue à plat — {{quittance.quittancePlacements.length}} placement(s)</p>
-  <table class="data-table placements-table">
+  <p class="flux-titre">Vue à plat — {{quittance.quittancePlacements.length}} placement(s)</p>
+  <table class="flux">
     <thead>
       <tr>
-        <th>Rétrocessionnaire</th><th>N° RAT</th><th>Nature</th><th>Taux Cession</th>
-        <th>Estimation Prime</th><th>Prime Cédée</th><th>Commission</th><th>Prime Nette</th>
+        <th class="gauche">Rétrocessionnaire</th>
+        <th class="gauche">N° RAT</th>
+        <th class="gauche">Nature</th>
+        <th>Taux Cession</th>
+        <th>Estimation Prime</th>
+        <th>Prime Cédée</th>
+        <th>Commission</th>
+        <th>Prime Nette</th>
       </tr>
     </thead>
     <tbody>
       {{#each quittance.quittancePlacements}}
         <tr>
-          <td class="strong">{{#if this.acteur}}{{this.acteur.sigle}}{{else}}—{{/if}}</td>
-          <td>{{this.numero}}</td>
-          <td>{{#if this.naturePlacement}}{{this.naturePlacement.libelle}}{{else}}—{{/if}}</td>
-          <td class="amount">{{this.tauxCession}} %</td>
-          <td class="amount">{{this.estimationPrime}}</td>
-          <td class="amount">{{this.primeCedee}}</td>
-          <td class="amount">{{this.commissionFixe}}</td>
-          <td class="amount">{{this.primeNette}}</td>
+          <td class="gauche">{{#if this.acteur}}{{this.acteur.sigle}}{{else}}—{{/if}}</td>
+          <td class="gauche">{{this.numero}}</td>
+          <td class="gauche">{{#if this.naturePlacement}}{{this.naturePlacement.libelle}}{{else}}—{{/if}}</td>
+          <td>{{this.tauxCession}} %</td>
+          <td>{{this.estimationPrime.local}}{{#if @root.isMultiCurrency}}<small>{{this.estimationPrime.original}}</small>{{/if}}</td>
+          <td>{{this.primeCedee.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeCedee.original}}</small>{{/if}}</td>
+          <td>{{this.commissionFixe.local}}{{#if @root.isMultiCurrency}}<small>{{this.commissionFixe.original}}</small>{{/if}}</td>
+          <td class="net">{{this.primeNette.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeNette.original}}</small>{{/if}}</td>
         </tr>
       {{/each}}
     </tbody>
     <tfoot>
       <tr class="table-total">
-        <td colspan="5" style="text-align:right;">TOTAL</td>
-        <td class="amount">{{totalPrimeCedee}}</td>
-        <td class="amount">—</td>
-        <td class="amount">{{totalPrimeNette}}</td>
+        <td colspan="5">TOTAL</td>
+        <td>{{totalPrimeCedee.local}}{{#if @root.isMultiCurrency}}<small>{{totalPrimeCedee.original}}</small>{{/if}}</td>
+        <td>—</td>
+        <td class="net">{{totalPrimeNette.local}}{{#if @root.isMultiCurrency}}<small>{{totalPrimeNette.original}}</small>{{/if}}</td>
       </tr>
     </tfoot>
   </table>
 {{else}}
-  <p class="empty">Aucun placement enregistré.</p>
+  <p class="flux-vide">Aucun placement enregistré.</p>
 {{/if}}

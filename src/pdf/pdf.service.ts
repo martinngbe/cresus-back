@@ -48,7 +48,7 @@ export class PdfService implements OnModuleInit {
    * Envoie le HTML à WeasyPrint et retourne le buffer PDF
    */
   async generatePdf(html: string, filename?: string): Promise<Buffer> {
-    this.logger.log(`🖨️ Génération PDF via WeasyPrint : ${filename || 'document'}`);
+    //this.logger.log(`🖨️ Génération PDF via WeasyPrint : ${filename || 'document'}`);
 
     const url = `${this.config.weasyPrintUrl}/generate`; // endpoint standard WeasyPrint
     const timeout = this.config.weasyPrintTimeout;
@@ -73,7 +73,7 @@ export class PdfService implements OnModuleInit {
         );
       }
 
-      this.logger.log(`✅ PDF généré : ${pdfBuffer.length} octets`);
+     // this.logger.log(`✅ PDF généré : ${pdfBuffer.length} octets`);
       return pdfBuffer;
     } catch (err: any) {
       if (err.name === 'AbortError') {

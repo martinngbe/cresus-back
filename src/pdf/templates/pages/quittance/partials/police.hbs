@@ -1,26 +1,16 @@
-<section class="section">
-  <h2 class="section-title">Police N°{{quittance.police.numero}}</h2>
-  <div class="quittance-badges">
-    {{#if quittance.police.isCession}}
-      <span class="badge-status badge-active">CESSION</span>
-    {{else}}
-      <span class="badge-status badge-active">ACCEPTATION</span>
-    {{/if}}
-    {{#if isFacultative}}
-      <span class="badge-status badge-active majuscules">Facultative</span>
-    {{else}}
-      <span class="badge-status badge-active majuscules">Traité</span>
-    {{/if}}
-    {{#if quittance.police.isIard}}
-      <span class="badge-status badge-active">IARD</span>
-    {{else}}
-      <span class="badge-status badge-active">VIE</span>
-    {{/if}}
+<div class="gen-bloc">
+  <div class="gen-titre">
+    {{#if quittance.police.isIard}}<span class="gen-puce">IARD</span>{{else}}<span class="gen-puce">Vie</span>{{/if}}
+    {{#if isFacultative}}<span class="gen-puce">Facultative</span>{{else}}<span class="gen-puce">Traité</span>{{/if}}
+    {{#if quittance.police.isCession}}<span class="gen-puce">Cession</span>{{else}}<span class="gen-puce">Acceptation</span>{{/if}}
+    Police N° {{quittance.police.numero}}
   </div>
-  <table class="info-grid police-table">
-    <tr><td class="police-label">Nature offre</td><td class="police-value">{{quittance.police.natureOffre.libelle}}</td></tr>
-    <tr><td class="police-label">Sous Branche</td><td class="police-value">{{quittance.police.sousBranche.libelle}}</td></tr>
-    <tr><td class="police-label">Cédante</td><td class="police-value">{{quittance.police.acteurCedante.raisonSociale}}</td></tr>
-    <tr><td class="police-label">Courtier</td><td class="police-value">{{quittance.police.acteurCourtier.raisonSociale}}</td></tr>
+  <table class="gen-grille">
+    <tr>
+      <td><span>Nature offre</span>{{quittance.police.natureOffre.libelle}}</td>
+      <td><span>Sous-branche</span>{{quittance.police.sousBranche.libelle}}</td>
+      <td><span>Cédante</span>{{quittance.police.acteurCedante.raisonSociale}}</td>
+      <td><span>Courtier</span>{{#if quittance.police.acteurCourtier}}{{quittance.police.acteurCourtier.raisonSociale}}{{else}}—{{/if}}</td>
+    </tr>
   </table>
-</section>
+</div>

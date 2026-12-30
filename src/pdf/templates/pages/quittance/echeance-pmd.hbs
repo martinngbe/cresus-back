@@ -7,7 +7,8 @@
     <div class="paysage-section">
       <h2 class="section-title">Flux financier — Échéances PMD</h2>
       {{> quittance/flux/echeances-pmd quittance=quittance totalPrimeEcheancePmd=totalPrimeEcheancePmd}}
+      {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
     </div>
-    {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
+    
   </main>
 {{/layouts/document}}

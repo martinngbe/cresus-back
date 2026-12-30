@@ -7,7 +7,8 @@
     <div class="paysage-section">
       <h2 class="section-title">Flux financier — Tranches</h2>
       {{> quittance/flux/tranches quittance=quittance totalPrimeTranche=totalPrimeTranche totalPrimeCedee=totalPrimeCedee totalPrimeNette=totalPrimeNette}}
+       {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
     </div>
-    {{> quittance/footer quittance=quittance dateGeneration=dateGeneration}}
+   
   </main>
 {{/layouts/document}}

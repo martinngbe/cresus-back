@@ -66,6 +66,8 @@ export class HandlebarsLoader implements OnModuleInit {
   compile(pagePath: string): HandlebarsTemplateDelegate {
     const file = path.join(this.pagesDir, `${pagePath}.hbs`);
     this.logger.log(`____ HandlebarsLoader.compile file: ${file}`);
+    console.log(' _____ HandlebarsLoader.compile  file:',file )
+    
     if (!fs.existsSync(file)) {
       throw new Error(`Template introuvable: ${file}`);
     }

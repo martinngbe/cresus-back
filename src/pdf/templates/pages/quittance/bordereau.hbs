@@ -1,0 +1,21 @@
+{{#> layouts/document}}
+  {{> quittance/header quittance=quittance}}
+  <main class="content">
+    {{> quittance/police quittance=quittance isFacultative=isFacultative}}
+    {{> quittance/emission quittance=quittance}}
+    <section class="section">
+      <h2 class="section-title">Capitaux & Risques</h2>
+      {{#if isFacultative}} {{> quittance/capitaux/facultative quittance=quittance}} {{/if}}
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Primes & Commissions</h2>
+     {{#if isFacultative}} {{> quittance/primes/facultative quittance=quittance}} {{/if}}
+    </section>
+
+    <div class="paysage-section">
+      <h2 class="section-title">Flux financier — Bordereau</h2>
+      {{> quittance/flux/bordereaux quittance=quittance}}
+    </div>
+  </main>
+{{/layouts/document}}

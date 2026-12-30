@@ -1,0 +1,50 @@
+<style>
+  .bdx-titre { margin: 0 0 6px; font-size: 8pt; font-weight: bold; color: #6b7785; text-align: right; }
+  .bdx { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .bdx th { background: #1f3a5f; color: #fff; padding: 5px 6px; text-align: right; vertical-align: middle; border: 1px solid #35527a; }
+  .bdx th.gauche { text-align: left; }
+  .bdx th.centre { text-align: center; }
+  .bdx td { padding: 5px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6eaf0; vertical-align: middle; }
+  .bdx td.gauche { text-align: left; }
+  .bdx tbody tr:nth-child(even) td { background: #f8fafc; }
+  .bdx tbody tr { page-break-inside: avoid; }
+  .bdx .net { font-weight: bold; color: #1f3a5f; }
+  .bdx small { display: block; font-size: 7pt; font-weight: normal; color: #6b7785; }
+</style>
+
+{{#if quittance.bordereaux.length}}
+  <p class="bdx-titre">{{quittance.bordereaux.length}} BORDEREAU(X){{#if @root.isMultiCurrency}} · XOF / {{quittance.devise.code}}{{/if}}</p>
+  <table class="bdx">
+    <thead>
+      <tr>
+        <th class="gauche" rowspan="2">N° Bordereau</th>
+        <th class="gauche" rowspan="2">N° Référence</th>
+        <th rowspan="2">Prime Brute</th>
+        <th class="centre" colspan="3">Taux (%)</th>
+        <th rowspan="2">Prime Cédée</th>
+        <th rowspan="2">Prime Acceptée</th>
+        <th rowspan="2">Prime Nette</th>
+      </tr>
+      <tr>
+        <th>Cédante</th>
+        <th>Accepté</th>
+        <th>Cie</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each quittance.bordereaux}}
+        <tr>
+          <td class="gauche">{{this.numero}}</td>
+          <td class="gauche">{{this.reference}}</td>
+          <td>{{this.primeBrute.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeBrute.original}}</small>{{/if}}</td>
+          <td>{{this.tauxCedante}}</td>
+          <td>{{this.tauxAccepte}}</td>
+          <td>{{this.tauxCommission}}</td>
+          <td>{{this.primeCedee.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeCedee.original}}</small>{{/if}}</td>
+          <td>{{this.primeAcceptee.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeAcceptee.original}}</small>{{/if}}</td>
+          <td class="net">{{this.primeNette.local}}{{#if @root.isMultiCurrency}}<small>{{this.primeNette.original}}</small>{{/if}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{/if}}

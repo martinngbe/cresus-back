@@ -173,11 +173,15 @@ async printPlacement(@Param('id', ParseIntPipe) id: number, @Res() res: Response
 async printEcheance(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
   await this.sendPdf('quittance/echeance-pmd', id, res);
 }
-
+@Get(':id/bordereau')
+async printBorderau(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
+  await this.sendPdf('quittance/bordereau', id, res);
+}
 private async sendPdf(pagePath: string, id: number, res: Response) {
   const ctx = await this.quittanceService.printQuittanceSingle(id);
   const html = this.pdfService.renderHtml(pagePath, ctx);
-  fs.writeFileSync('/tmp/debug-quittance.html', html, 'utf8');
+  console.log(' ____ sendPdf html:',html)
+  //fs.writeFileSync('/tmp/debug-quittance.html', html, 'utf8');
   const pdf = await this.pdfService.generatePdf(html);
   const filename = `Quittance-${ctx.quittance.numero}.pdf`; // ✅ .numero est dans ctx.quittance
   res.set({ 'Content-Type': 'application/pdf',
