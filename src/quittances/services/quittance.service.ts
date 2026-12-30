@@ -10,12 +10,6 @@ import { CreateQuittanceDto } from '../dto/create-quittance.dto';
 import { UpdateQuittanceDto } from '../dto/update-quittance.dto';
 import Decimal from 'decimal.js';
 import { formatDecimal, formatDate } from 'src/common/utilitaire/formatters';
-import { fail } from 'node:assert';
-import { failure } from 'src/common/helper/response.helper';
-import { EcheancePmd } from 'src/flux-financier/entities/echeance-pmd.entity';
-//import { NotFoundException } from '@foal/core';
-
-// ... (à l'intérieur de votre QuittanceService)
 
 
 

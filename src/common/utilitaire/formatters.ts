@@ -15,7 +15,7 @@ export function formatDecimal(
 ): string {
   const {
     minimumFractionDigits = 2,
-    maximumFractionDigits = 2,
+    maximumFractionDigits = 3,
     currency,
     useCurrencySymbol = false,
   } = options;
