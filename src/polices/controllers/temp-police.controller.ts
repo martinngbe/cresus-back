@@ -42,7 +42,9 @@ export class TempPoliceController extends CrudController<TempPolice, CreateTempP
             if (query.createdBy) {
               baseWhere.createdBy = parseInt(query.createdBy, 10); 
             }
-
+            if (query.isCession !== undefined) {              
+              baseWhere.isCession = query.isCession === 'true' || query.isCession === true;
+            }
             
             options.where = baseWhere
 
